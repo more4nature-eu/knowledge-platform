@@ -17,10 +17,10 @@
 
 {% if page.introduction %}
 <!-- more4nature intro text -->
-<div class="w-full bg-m4n-neutral text-white font-serif4 h-[50dvh] lg:h-[60dvh]">
-    <div class="site-container site-padding flex flex-col justify-center h-full align-center gap-10">
+<div class="w-full bg-m4n-neutral text-white font-serif4 min-h-[50dvh] lg:min-h-[60dvh] flex">
+    <div class="site-container site-padding flex flex-col justify-center align-center gap-6 md:gap-10 py-16 lg:py-20">
       <div class="font-serif4 text-md">{% translate "more4nature aim" %}</div>
-      <div class="md:max-w-[70%] text-2xl lg:text-5xl leading-[1.2]">
+      <div class="md:max-w-[70%] text-xl md:text-2xl lg:text-5xl leading-[1.3] lg:leading-[1.2]">
         {{ page.introduction|richtext }}
       </div>
       {% if page.discover_more_page %}
