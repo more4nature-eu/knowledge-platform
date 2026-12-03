@@ -47,7 +47,7 @@
             {% endif %}
         </div>
 
-        <div class="inline-flex text-sm lg:text-base font-sans text-grey-500 mt-4">
+        <div class="flex flex-wrap gap-x-10 gap-y-1 text-sm lg:text-base font-sans text-grey-500 mt-4">
             {% if page.display_date %}
             <div class="">
                 {% translate "Published date" %}: {{ page.display_date }}
@@ -55,7 +55,7 @@
             {% endif %}
 
             {% if page.article_license %}
-            <div class="ml-10">
+            <div>
                 {% translate "License" %}: <a class="decoration-m4n-neutral hover:text-grey-600 transition-all duration-500" href="{{ page.article_license.url }}" target="_blank" rel="noopener">{{ page.article_license }}</a>
             </div>
             {% endif %}

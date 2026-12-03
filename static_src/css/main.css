@@ -228,7 +228,7 @@
       @apply list-decimal list-outside ml-5;
 
       & li {
-        @apply mb-3;
+        @apply leading-8 mb-3;
       }
 
       & li:last-child {
@@ -238,6 +238,10 @@
 
     & ul {
       @apply list-disc list-outside ml-5;
+
+      & li {
+        @apply leading-8 mb-3;
+      }
 
       & li:last-child {
         @apply mb-5;
@@ -368,6 +372,11 @@
 
   .footnotes-list {
     list-style-type: decimal;
+
+    /* Match the link style of the article body */
+    & .footnote-text a {
+      @apply underline underline-offset-8 decoration-[1.5px] decoration-m4n-blue-200 hover:decoration-m4n-blue-300;
+    }
   }
 
   .pill {
