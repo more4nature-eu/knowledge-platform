@@ -2,16 +2,18 @@ from io import BytesIO
 from bs4 import BeautifulSoup
 from django.core.exceptions import FieldDoesNotExist, ValidationError
 from django.core.files.images import ImageFile
+from django import forms
 from django.contrib.staticfiles.finders import find
 from django.db import IntegrityError, models, router, transaction
 from django.db.models import QuerySet
 from django.utils.decorators import method_decorator
 from django.utils.functional import cached_property
 from django.utils.text import slugify
-from modelcluster.fields import ParentalKey
+from modelcluster.fields import ParentalKey, ParentalManyToManyField
+from modelcluster.models import ClusterableModel
 from willow.image import Image as WillowImage
 
-from wagtail.admin.panels import FieldPanel, MultiFieldPanel
+from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel
 from wagtail.contrib.settings.models import BaseSiteSetting, BaseGenericSetting, register_setting
 from wagtail.fields import RichTextField
 from wagtail.models import Orderable, Page, TranslatableMixin
@@ -148,9 +150,36 @@ class PolicyTypeSnippet(models.Model):
     def __str__(self):
         return self.title
 
+# How a policy positions CCLA/CGD for a compliance pillar. Descriptions are shown as tooltips.
+POLICY_CONTRIBUTION_LEVELS = {
+    "encourages": {
+        "label": "Explicitly encourages",
+        "description": "The policy explicitly promotes, requires or creates a role for citizen actions or citizen-generated data in this compliance pillar.",
+    },
+    "mentions": {
+        "label": "Mentions",
+        "description": "The policy mentions or allows citizen actions or citizen-generated data in this compliance pillar, without actively encouraging them.",
+    },
+    "silent": {
+        "label": "No explicit role",
+        "description": "The policy neither mentions nor rules out citizen actions or citizen-generated data in this compliance pillar.",
+    },
+    "limits": {
+        "label": "Implicitly limits",
+        "description": "The policy does not exclude citizen actions or citizen-generated data, but its requirements make their use in this compliance pillar difficult.",
+    },
+    "restricts": {
+        "label": "Explicitly restricts",
+        "description": "The policy explicitly excludes or restricts citizen actions or citizen-generated data in this compliance pillar.",
+    },
+}
+
+POLICY_CONTRIBUTION_CHOICES = [(key, level["label"]) for key, level in POLICY_CONTRIBUTION_LEVELS.items()]
+
+
 @register_snippet
-class PolicySnippet(models.Model):
-    title = models.CharField(blank=False, max_length=255)
+class PolicySnippet(ClusterableModel):
+    title = models.CharField("Policy name", blank=False, max_length=255)
 
     url = models.URLField(
         blank=True,
@@ -166,8 +195,114 @@ class PolicySnippet(models.Model):
         related_name='policy_type',
     )
 
+    adoption_year = models.PositiveSmallIntegerField("Year of adoption", null=True, blank=True)
+
+    jurisdiction = models.CharField(
+        blank=True,
+        max_length=255,
+        help_text="Where the policy applies, eg. EU",
+    )
+
+    authorities = models.CharField(
+        blank=True,
+        max_length=255,
+        help_text="Authorities involved in the creation of the policy, eg. European Parliament and Council",
+    )
+
+    topics = ParentalManyToManyField(
+        "utils.ArticleTopic",
+        blank=True,
+        related_name="policies",
+        verbose_name="Thematic areas",
+    )
+
+    cross_cutting = models.BooleanField(
+        default=False,
+        help_text="Cross-cutting instruments, eg. on transparency, public participation or access to justice",
+    )
+
+    summary = RichTextField(blank=True, features=["bold", "italic", "link"])
+
+    panels = [
+        FieldPanel("title"),
+        FieldPanel("slug"),
+        FieldPanel("policy_type"),
+        FieldPanel("adoption_year"),
+        FieldPanel("jurisdiction"),
+        FieldPanel("authorities"),
+        FieldPanel("topics", widget=forms.CheckboxSelectMultiple),
+        FieldPanel("cross_cutting"),
+        FieldPanel("summary"),
+        FieldPanel("url"),
+        InlinePanel("official_texts", label="Official texts"),
+        InlinePanel("assessments", label="Assessments"),
+    ]
+
+    class Meta:
+        verbose_name = "policy"
+        verbose_name_plural = "policies"
+
     def __str__(self):
         return self.title
+
+    @property
+    def live_cases(self):
+        """Live case pages that address this policy."""
+        return [
+            case_policy.page for case_policy in self.policies.all()
+            if case_policy.page.live
+        ]
+
+
+class PolicyOfficialText(Orderable):
+    policy = ParentalKey(
+        "utils.PolicySnippet",
+        on_delete=models.CASCADE,
+        related_name="official_texts",
+    )
+    language = models.ForeignKey(
+        "utils.LanguageSnippet",
+        on_delete=models.PROTECT,
+        related_name="policy_texts",
+    )
+    url = models.URLField()
+
+    panels = [
+        FieldPanel("language"),
+        FieldPanel("url"),
+    ]
+
+    def __str__(self):
+        return self.language.name
+
+
+class PolicyAssessment(Orderable):
+    """A collapsible section of the policy analysis, eg. 'CCLA in compliance promotion'."""
+    policy = ParentalKey(
+        "utils.PolicySnippet",
+        on_delete=models.CASCADE,
+        related_name="assessments",
+    )
+    title = models.CharField(max_length=255)
+    contribution = models.CharField(
+        max_length=20,
+        choices=POLICY_CONTRIBUTION_CHOICES,
+        default="silent",
+    )
+    body = RichTextField(blank=True, features=["bold", "italic", "link", "ol", "ul"])
+
+    panels = [
+        FieldPanel("title"),
+        FieldPanel("contribution"),
+        FieldPanel("body"),
+    ]
+
+    def __str__(self):
+        return self.title
+
+    @property
+    def contribution_level(self):
+        return POLICY_CONTRIBUTION_LEVELS[self.contribution]
 
 @register_snippet
 class LanguageSnippet(TranslatableMixin, models.Model):

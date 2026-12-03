@@ -1,0 +1,129 @@
+{% load wagtailcore_tags wagtailimages_tags i18n %}
+
+<div data-print-keep-together class="flex flex-col h-min w-full break-inside-avoid">
+    <article class="rounded-md mb-3 bg-gray-100 duration-600 ease-in-out hover:shadow-md/10 hover:scale-101">
+        <div class="p-7 w-full h-full flex flex-col gap-5">
+            <div>
+                <h2 class="card-title">{{ policy.title }}</h2>
+
+                {% if policy.jurisdiction or policy.adoption_year %}
+                <p class="font-sans text-base pt-2.5">
+                    {% if policy.jurisdiction %}<span class="font-bold">{{ policy.jurisdiction }}</span>{% endif %}
+                    {% if policy.jurisdiction and policy.adoption_year %}<span aria-hidden="true">-</span>{% endif %}
+                    {% if policy.adoption_year %}<span title="{% translate 'Year of adoption' %}">{{ policy.adoption_year }}</span>{% endif %}
+                </p>
+                {% endif %}
+
+                {% if policy.authorities %}
+                <p class="font-sans text-base text-grey-700">{{ policy.authorities }}</p>
+                {% endif %}
+
+                {% if policy.summary %}
+                <div class="card-text pt-2.5 [&_a]:underline">
+                    {{ policy.summary|richtext }}
+                </div>
+                {% endif %}
+            </div>
+
+            {% with texts=policy.official_texts.all %}
+            {% if texts or policy.url %}
+            <div class="flex flex-row flex-wrap items-center gap-2 font-sans text-sm">
+                <span class="uppercase font-bold text-xs mr-2">{% translate "Official text" %}</span>
+                {% for text in texts %}
+                <a href="{{ text.url }}" target="_blank" rel="noopener" hreflang="{{ text.language.code }}"
+                    class="pill uppercase border shadow-none bg-white text-m4n-neutral border-m4n-neutral hover:bg-m4n-neutral hover:text-white duration-640 ease-out-expo text-sm font-bold">
+                    {{ text.language.name }}
+                </a>
+                {% empty %}
+                <a href="{{ policy.url }}" target="_blank" rel="noopener"
+                    class="pill uppercase border shadow-none bg-white text-m4n-neutral border-m4n-neutral hover:bg-m4n-neutral hover:text-white duration-640 ease-out-expo text-sm font-bold">
+                    {% translate "Read" %}
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% with assessments=policy.assessments.all %}
+            {% if assessments %}
+            <div class="flex flex-col gap-2">
+                {% for assessment in assessments %}
+                {% with level=assessment.contribution_level %}
+                <details class="group/assessment font-sans text-sm bg-white rounded-lg">
+                    <summary class="flex flex-row items-center justify-between gap-3 cursor-pointer select-none p-4 font-bold text-sm text-gray-600 list-none [&::-webkit-details-marker]:hidden">
+                        <span class="flex flex-row items-center gap-3">
+                            {% include "icons/arrow-solid-right.html" with class="flex-none size-3 duration-300 group-open/assessment:rotate-90" %}
+                            {{ assessment.title }}
+                        </span>
+                        <span class="policy-contribution policy-contribution--{{ assessment.contribution }}"
+                            tabindex="0"
+                            data-tippy-content="<strong>{{ level.label }}</strong><br><span class=&quot;font-normal&quot;>{{ level.description }}</span>">
+                            {% include "icons/policy-contribution.html" with level=assessment.contribution class="size-4" %}
+                            <span class="sr-only">{{ level.label }}</span>
+                        </span>
+                    </summary>
+                    {% if assessment.body %}
+                    <div class="details-content text-grey-700 text-sm px-5 pb-5 [&_p]:pb-2 [&_p:last-child]:pb-0 [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul,&_ol]:pl-5">
+                        {{ assessment.body|richtext }}
+                    </div>
+                    {% endif %}
+                </details>
+                {% endwith %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            {% with cases=policy.live_cases %}
+            {% if cases %}
+            <details class="group/cases font-sans text-sm bg-white rounded-lg">
+                <summary class="flex flex-row items-center gap-3 cursor-pointer select-none p-4 font-bold text-sm text-gray-600 list-none [&::-webkit-details-marker]:hidden">
+                    {% include "icons/arrow-solid-right.html" with class="flex-none size-3 duration-300 group-open/cases:rotate-90" %}
+                    {% translate "more4nature cases" %} ({{ cases|length }})
+                </summary>
+                <ul class="details-content flex flex-col gap-1.5 px-5 pb-5">
+                    {% for case in cases %}
+                    <li>
+                        <a href="{% pageurl case %}" class="group/case inline-flex items-baseline gap-2 font-bold hover:underline">
+                            {% include "icons/arrow-solid-right.html" with class="flex-none size-3 translate-y-0.5 duration-300 group-hover/case:translate-x-0.5" %}
+                            {{ case.title }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </details>
+            {% endif %}
+            {% endwith %}
+
+            <div class="flex flex-row flex-wrap gap-2 lg:gap-4 items-center font-sans">
+                {% if policy.cross_cutting %}
+                <div class="pill leading-6 bg-white text-m4n-neutral border border-m4n-neutral shadow-none max-h-[37px]" title="{% translate 'Thematic area' %}">
+                    <div class="px-1 py-1.5 text-xs font-bold">{% translate "Cross-cutting" %}</div>
+                </div>
+                {% endif %}
+
+                {% for topic in policy.topics.all %}
+                {% if topic.icon %}
+                <div class="inline-flex items-center justify-center size-9 rounded-full shadow-md cursor-help" style="background-color: {{ topic.color_hex }};"
+                    tabindex="0" data-tippy-content="{{ topic.title|force_escape }}">
+                    {% image topic.icon format-webp as pill_image %}
+                    <img class="block max-h-[22px] object-scale-down" src="{{ pill_image.url }}" width="22" alt=""/>
+                    <span class="sr-only">{% translate "Thematic area" %}: {{ topic.title }}</span>
+                </div>
+                {% else %}
+                <div class="pill text-m4n-neutral" style="background-color: {{ topic.color_hex }};" title="{% translate 'Thematic area' %}">
+                    <div class="px-1 py-1.5 text-xs font-bold">{{ topic.title }}</div>
+                </div>
+                {% endif %}
+                {% endfor %}
+
+                {% if policy.policy_type %}
+                <div class="pill text-white leading-6 bg-m4n-neutral max-h-[37px]{% if policy.policy_type.description %} cursor-help{% endif %}"
+                    {% if policy.policy_type.description %}tabindex="0" data-tippy-content="<strong>{{ policy.policy_type.title|force_escape }}</strong><br><span class=&quot;font-normal&quot;>{{ policy.policy_type.description|force_escape }}</span>"{% else %}title="{% translate 'Policy type' %}"{% endif %}>
+                    <div class="px-1 py-1.5 text-xs font-bold">{{ policy.policy_type }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+</div>

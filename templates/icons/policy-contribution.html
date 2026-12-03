@@ -1,0 +1,20 @@
+{% comment %}
+Indicators for the 5-level policy contribution scale
+
+Params
+    level - required, a key of POLICY_CONTRIBUTION_LEVELS
+    class - optional
+{% endcomment %}
+<svg aria-hidden="true" class="{{ class }}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+    {% if level == "encourages" %}
+    <polyline points="4,8 8,4 12,8"/><polyline points="4,12.5 8,8.5 12,12.5"/>
+    {% elif level == "mentions" %}
+    <polyline points="4,10 8,6 12,10"/>
+    {% elif level == "limits" %}
+    <polyline points="4,6 8,10 12,6"/>
+    {% elif level == "restricts" %}
+    <polyline points="4,3.5 8,7.5 12,3.5"/><polyline points="4,8 8,12 12,8"/>
+    {% else %}
+    <line x1="4" y1="8" x2="12" y2="8"/>
+    {% endif %}
+</svg>

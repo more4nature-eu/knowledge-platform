@@ -31,7 +31,7 @@ from wagtailgeowidget.helpers import geosgeometry_str_to_struct
 from wagtailgeowidget.panels import GeoAddressPanel, LeafletPanel
 
 from ..news.models import ArticlePage, NewsListingPage
-from ..utils.models import ArticleTopic, AuthorSnippet, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet
+from ..utils.models import ArticleTopic, AuthorSnippet, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet
 
 from m4n_knowledge_platform.utils.templatetags.util_tags import table_of_contents_array, format_heading_id
 
@@ -1064,6 +1064,117 @@ class KnowledgeHubGlossaryPage(BasePage):
     def table_of_contents(self):
         return [(term["name"], term["anchor"])
             for _, terms in self.get_terms_by_letter() for term in terms]
+
+class KnowledgeHubPolicyAnalysisPage(BasePage):
+    template = "pages/knowledge_policy_analysis_page.html"
+
+    introduction = RichTextField(blank=True, help_text="Shown in the banner, above the policies.")
+
+    content_panels = Page.content_panels + [
+        FieldPanel("introduction"),
+    ]
+
+    # Topic filter value for cross-cutting policies
+    CROSS_CUTTING = "cross-cutting"
+
+    def get_filters(self, request):
+        year = request.GET.get("year", "")
+        policy_type = request.GET.get("policy_type", "")
+        return {
+            "jurisdiction": request.GET.get("jurisdiction") or None,
+            "topic": request.GET.get("topic") or None,
+            "year": int(year) if year.isdigit() else None,
+            "language": request.GET.get("language") or None,
+            "policy_type": int(policy_type) if policy_type.isdigit() else None,
+        }
+
+    def apply_filters(self, queryset, jurisdiction=None, topic=None, year=None, language=None, policy_type=None):
+        if jurisdiction:
+            queryset = queryset.filter(jurisdiction=jurisdiction)
+
+        if topic == self.CROSS_CUTTING:
+            queryset = queryset.filter(cross_cutting=True)
+        elif topic:
+            queryset = queryset.filter(topics__slug=topic)
+
+        if year:
+            queryset = queryset.filter(adoption_year=year)
+
+        if language:
+            queryset = queryset.filter(official_texts__language__code=language)
+
+        if policy_type:
+            queryset = queryset.filter(policy_type_id=policy_type)
+
+        return queryset.distinct()
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+
+        base_queryset = (
+            PolicySnippet.objects
+            .select_related("policy_type")
+            .prefetch_related("topics", "official_texts__language", "assessments", "policies__page")
+            .order_by(models.F("adoption_year").desc(nulls_last=True), "title")
+        )
+
+        filters = self.get_filters(request)
+
+        def filtered_without(key):
+            # Options for each filter are computed with every other filter applied
+            return self.apply_filters(
+                base_queryset, **{k: v for k, v in filters.items() if k != key}
+            )
+
+        queryset = self.apply_filters(base_queryset, **filters)
+
+        without_topic = filtered_without("topic")
+        context["jurisdictions"] = (
+            filtered_without("jurisdiction")
+            .exclude(jurisdiction="")
+            .order_by("jurisdiction")
+            .values_list("jurisdiction", flat=True)
+            .distinct()
+        )
+        context["topics"] = (
+            ArticleTopic.objects.filter(policies__in=without_topic)
+            .values("title", "slug")
+            .distinct()
+            .order_by("title")
+        )
+        context["has_cross_cutting"] = without_topic.filter(cross_cutting=True).exists()
+        context["years"] = (
+            filtered_without("year")
+            .exclude(adoption_year=None)
+            .order_by("-adoption_year")
+            .values_list("adoption_year", flat=True)
+            .distinct()
+        )
+        context["languages"] = (
+            LanguageSnippet.objects.filter(policy_texts__policy__in=filtered_without("language"))
+            .values("name", "code")
+            .distinct()
+            .order_by("name")
+        )
+        context["policy_types"] = (
+            PolicyTypeSnippet.objects.filter(policy_type__in=filtered_without("policy_type"))
+            .values("pk", "title")
+            .distinct()
+            .order_by("title")
+        )
+
+        context["filters"] = filters
+        context["has_filters"] = any(filters.values())
+        context["cross_cutting"] = self.CROSS_CUTTING
+
+        paginator, page, _object_list, is_paginated = FilterableListingMixin.paginate_queryset(
+            self, queryset, request
+        )
+        context["paginator"] = paginator
+        context["paginator_page"] = page
+        context["is_paginated"] = is_paginated
+
+        return context
 
 class KnowledgeHubSearchPage(FilterableListingMixin, BasePage):
     template = "pages/search_view.html"
