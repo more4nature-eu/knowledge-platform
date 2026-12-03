@@ -3,6 +3,7 @@ import HeaderSearchPanel from "./components/header-search-panel";
 import MobileMenu from "./components/mobile-menu";
 import SkipLink from './components/skip-link';
 import Carousel from './components/carousel';
+import CardScroller from './components/card-scroller';
 import LanguageDropdown from "./components/language-dropdown";
 import PageExportMenu from "./components/page-export-menu";
 import AccordionToggle from './components/accordion-toggle';
@@ -140,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initComponent(HeaderSearchPanel);
   initComponent(MobileMenu);
   initComponent(Carousel);
+  initComponent(CardScroller);
   initComponent(LanguageDropdown);
   initComponent(PageExportMenu);
   initComponent(AccordionToggle);

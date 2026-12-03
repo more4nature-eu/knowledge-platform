@@ -381,6 +381,32 @@
     @apply rounded-md bg-gray-100;
   }
 
+  /* Landing thematic areas with one row of cards, scrolled sideways */
+  .topic-card-scroller {
+    @apply flex gap-5 overflow-x-auto snap-x snap-mandatory py-2;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .topic-card-scroller-button {
+    @apply absolute top-1/2 -translate-y-1/2 z-10 flex items-center justify-center size-10 rounded-full border border-m4n-neutral bg-white text-base text-m4n-neutral shadow-md duration-500 hover:bg-m4n-neutral hover:text-white cursor-pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .topic-card-scroller-item {
+    @apply shrink-0 snap-start w-[85%] md:w-[45%];
+
+    & .article-card {
+      @apply mb-0!;
+    }
+  }
+
   /* Pagination buttons, matching the pill buttons */
   .pagination-item {
     @apply flex items-center justify-center size-10 rounded-full border border-m4n-neutral bg-white text-m4n-neutral duration-500;
