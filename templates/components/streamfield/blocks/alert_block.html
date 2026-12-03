@@ -15,9 +15,11 @@
     break-inside-avoid
 ">
     <div class="p-10 flex gap-5 md:gap-10 flex-col justify-between">
-        <h2 class="text-3xl md:text-4xl font-bold font-serif4 mb-5">
+        {% if value.heading %}
+        <h2 class="text-3xl md:text-4xl font-bold font-serif4">
             {{ value.heading }}
         </h2>
+        {% endif %}
         {% if value.text %}
         <div class="text-xl">
             {{ value.text }}

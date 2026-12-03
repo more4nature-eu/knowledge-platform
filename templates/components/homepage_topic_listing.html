@@ -20,15 +20,27 @@
   <div class="font-sans text-lg md:text-2xl font-bold md:mx-[100px]">
     {% translate "Read resources on this thematic area" %}:
   </div>
-  <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 mt-10 md:mx-[100px]">
+  <div data-card-scroller class="relative mt-8 md:mx-[100px]">
+  <div data-card-scroller-track id="topic-cards-{{ page.pk }}" class="topic-card-scroller">
     {% if featured_article %}
-      {% include "components/card--featured-article.html" with page=featured_article show_topic="false" max_words=20 class="mb-3" %}
+      <div class="topic-card-scroller-item">
+        {% include "components/card--featured-article.html" with page=featured_article show_topic="false" max_words=20 class="h-full" %}
+      </div>
     {% endif %}
     {% for article in topic_page.get_landing_articles %}
       {% if page.locale.language_code == article.locale.language_code %}
+      <div class="topic-card-scroller-item">
         {% include "components/card--article.html" with page=article show_topic="false" show_image="false" max_words=20 %}
+      </div>
       {% endif %}
     {% endfor %}
+  </div>
+  <button type="button" data-card-scroller-previous hidden class="topic-card-scroller-button left-2 md:left-0 md:-translate-x-1/2" aria-controls="topic-cards-{{ page.pk }}" aria-label="{% translate "Previous resources" %}">
+    {% include "icons/arrow-solid-right.html" with class="rotate-180" %}
+  </button>
+  <button type="button" data-card-scroller-next hidden class="topic-card-scroller-button right-2 md:right-0 md:translate-x-1/2" aria-controls="topic-cards-{{ page.pk }}" aria-label="{% translate "Next resources" %}">
+    {% include "icons/arrow-solid-right.html" with class="" %}
+  </button>
   </div>
   <div class="flex flex-row w-full justify-start mt-10 md:mx-[100px]">
     <a

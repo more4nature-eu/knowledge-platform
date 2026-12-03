@@ -2,7 +2,7 @@
 
 {% if page.footnotes_list %}
 <div class="site-padding site-container pb-10 md:pb-20">
-    <div class="footnotes" id="footnotes">
+    <div class="footnotes {% if page.display_table_of_contents %}max-w-[872px]{% endif %}" id="footnotes">
         <h2 class="font-serif4 text-3xl md:text-5xl font-semibold pb-10" id="footnote-label">
             {% translate "References" %}
         </h2>
@@ -11,7 +11,7 @@
                 {% with footnote_index=forloop.counter %}
                 <li class="footnote-item pt-1 ml-5" id="footnote-{{ footnote_index }}">
                     <div class="flex row">
-                        <div class="pl-5">
+                        <div class="footnote-text pl-5 min-w-0 break-words">
                             {{ footnote.text|richtext }}
                         </div>
                         {% if footnote.references|length == 1 %}

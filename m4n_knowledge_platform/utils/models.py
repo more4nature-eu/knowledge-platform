@@ -115,6 +115,11 @@ class AuthorSnippet(models.Model):
     def __str__(self):
         return self.title
 
+    class Meta:
+        verbose_name = "author"
+        verbose_name_plural = "authors"
+
+
 @register_snippet
 class CaseContactSnippet(models.Model):
     title = models.CharField(
@@ -142,6 +147,11 @@ class CaseContactSnippet(models.Model):
     def __str__(self):
         return self.title
 
+    class Meta:
+        verbose_name = "case contact"
+        verbose_name_plural = "case contacts"
+
+
 @register_snippet
 class PolicyTypeSnippet(models.Model):
     title = models.CharField(blank=False, max_length=255)
@@ -149,6 +159,11 @@ class PolicyTypeSnippet(models.Model):
 
     def __str__(self):
         return self.title
+
+    class Meta:
+        verbose_name = "policy type"
+        verbose_name_plural = "policy types"
+
 
 # How a policy positions CCLA/CGD for a compliance pillar. Descriptions are shown as tooltips.
 POLICY_CONTRIBUTION_LEVELS = {
@@ -310,6 +325,8 @@ class LanguageSnippet(TranslatableMixin, models.Model):
     code = models.CharField(blank=False, max_length=20)
 
     class Meta(TranslatableMixin.Meta):
+        verbose_name = "language"
+        verbose_name_plural = "languages"
         # Codes are unique per locale, since translations copy the code across
         unique_together = [("translation_key", "locale"), ("code", "locale")]
 
@@ -323,6 +340,11 @@ class CaseScopeSnippet(models.Model):
 
     def __str__(self):
         return self.title
+
+    class Meta:
+        verbose_name = "case scope"
+        verbose_name_plural = "case scopes"
+
 
 
 @register_snippet
@@ -388,6 +410,11 @@ class ArticleTopic(TranslatableMixin, models.Model):
         if i is not None:
             title += "_%d" % i
         return title
+
+    class Meta(TranslatableMixin.Meta):
+        verbose_name = "topic"
+        verbose_name_plural = "topics"
+
 
 
 @register_snippet
