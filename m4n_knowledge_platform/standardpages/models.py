@@ -40,6 +40,8 @@ class StandardPage(BasePage):
 
 class IndexPage(BasePage):
     template = "pages/index_page.html"
+    # Not offered in the admin "Add child page" list; existing pages stay editable
+    is_creatable = False
 
     introduction = RichTextField(blank=True)
     body = StreamField(StoryBlock(), blank=True)

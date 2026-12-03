@@ -10,6 +10,8 @@ from m4n_knowledge_platform.utils.models import BasePage
 
 class HomePage(BasePage):
     template = "pages/home_page.html"
+    # Not offered in the admin "Add child page" list; existing pages stay editable
+    is_creatable = False
     introduction = models.TextField(blank=True)
     hero_cta = StreamField(
         [("link", InternalLinkBlock())],

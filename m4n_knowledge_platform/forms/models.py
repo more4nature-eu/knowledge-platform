@@ -17,6 +17,8 @@ class FormField(AbstractFormField):
 
 class FormPage(AbstractEmailForm, BasePage):
     template = "pages/form_page.html"
+    # Not offered in the admin "Add child page" list; existing pages stay editable
+    is_creatable = False
     introduction = RichTextField(blank=True, features=["bold", "italic", "link"])
     action_text = models.CharField(
         max_length=32,

@@ -143,6 +143,11 @@ class KnowledgeArticleLicense(models.Model):
     def __str__(self):
         return self.title
 
+    class Meta:
+        verbose_name = "license"
+        verbose_name_plural = "licenses"
+
+
 @register_snippet
 class KnowledgeArticleFormat(TranslatableMixin, models.Model):
     title = models.CharField(blank=False, max_length=255)
@@ -151,6 +156,11 @@ class KnowledgeArticleFormat(TranslatableMixin, models.Model):
 
     def __str__(self):
         return self.title
+
+    class Meta(TranslatableMixin.Meta):
+        verbose_name = "article format"
+        verbose_name_plural = "article formats"
+
 
 @register_snippet
 class KnowledgeArticleCompliance(TranslatableMixin, models.Model):
@@ -161,6 +171,11 @@ class KnowledgeArticleCompliance(TranslatableMixin, models.Model):
     def __str__(self):
         return self.title
 
+    class Meta(TranslatableMixin.Meta):
+        verbose_name = "compliance type"
+        verbose_name_plural = "compliance types"
+
+
 @register_snippet
 class KnowledgeArticleCapacityModalitySnippet(TranslatableMixin, models.Model):
     title = models.CharField(blank=False, max_length=255)
@@ -170,6 +185,11 @@ class KnowledgeArticleCapacityModalitySnippet(TranslatableMixin, models.Model):
     def __str__(self):
         return self.title
 
+    class Meta(TranslatableMixin.Meta):
+        verbose_name = "capacity modality"
+        verbose_name_plural = "capacity modalities"
+
+
 @register_snippet
 class KnowledgeArticleCapacityTagSnippet(TranslatableMixin, models.Model):
     title = models.CharField(blank=False, max_length=255)
@@ -178,6 +198,11 @@ class KnowledgeArticleCapacityTagSnippet(TranslatableMixin, models.Model):
 
     def __str__(self):
         return self.title
+
+    class Meta(TranslatableMixin.Meta):
+        verbose_name = "capacity tag"
+        verbose_name_plural = "capacity tags"
+
 
 class KnowledgeArticleCapacityTag(Orderable):
     page = ParentalKey(
@@ -842,6 +867,10 @@ class KnowledgeHubListingPage(FilterableListingMixin, NewsListingPage):
         ]
     )
 
+    class Meta:
+        verbose_name = "article listing page"
+
+
 class KnowledgeHubTopicPage(FilterableListingMixin, Page):
 
     template = "pages/knowledge_listing_page.html"
@@ -895,6 +924,10 @@ class KnowledgeHubTopicPage(FilterableListingMixin, Page):
         if featured_article:
             articles = articles.exclude(translation_key=featured_article.translation_key)
         return articles[:3]
+
+    class Meta:
+        verbose_name = "topic page"
+
 
 class KnowledgeHubHomePage(BasePage):
     template = "pages/knowledge_home_page.html"
@@ -1018,6 +1051,10 @@ class KnowledgeHubHomePage(BasePage):
 
         return self.get_children().type(NeedsAndSolutionsHubIndexPage).live().specific().first()
 
+    class Meta:
+        verbose_name = "hub home page"
+
+
 class KnowledgeHubGlossaryPage(BasePage):
     template = "pages/knowledge_glossary_page.html"
 
@@ -1064,6 +1101,10 @@ class KnowledgeHubGlossaryPage(BasePage):
     def table_of_contents(self):
         return [(term["name"], term["anchor"])
             for _, terms in self.get_terms_by_letter() for term in terms]
+
+    class Meta:
+        verbose_name = "glossary page"
+
 
 class KnowledgeHubPolicyAnalysisPage(BasePage):
     template = "pages/knowledge_policy_analysis_page.html"
@@ -1176,6 +1217,10 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
 
         return context
 
+    class Meta:
+        verbose_name = "policy analysis page"
+
+
 class KnowledgeHubSearchPage(FilterableListingMixin, BasePage):
     template = "pages/search_view.html"
 
@@ -1189,6 +1234,10 @@ class KnowledgeHubSearchPage(FilterableListingMixin, BasePage):
     def base_queryset(self):
         return KnowledgeArticlePage.objects.live().filter(
             locale=self.locale)
+
+    class Meta:
+        verbose_name = "search page"
+
 
 class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
 
@@ -1372,6 +1421,10 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
             .filter(locale=self.locale)
         )
 
+    class Meta:
+        verbose_name = "case page"
+
+
 class KnowledgeHubCaseListingPage(NewsListingPage):
 
     template = "pages/knowledge_case_listing_page.html"
@@ -1461,3 +1514,7 @@ class KnowledgeHubCaseListingPage(NewsListingPage):
         context["matching_scope"] = matching_scope
 
         return context
+
+    class Meta:
+        verbose_name = "case listing page"
+
