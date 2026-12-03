@@ -1,0 +1,5 @@
+{% for name, value in filters.items %}
+    {% if value and name != exclude %}
+        <input type="hidden" name="{{ name }}" value="{{ value }}">
+    {% endif %}
+{% endfor %}

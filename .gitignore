@@ -20,3 +20,6 @@ coverage
 .vim
 *.code-workspace
 .local
+
+# Local data management
+/management/

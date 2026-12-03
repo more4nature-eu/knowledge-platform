@@ -46,6 +46,18 @@
   --color-marker: #ffff0080;
   --color-m4n-green-punch: #e4ea80;
 
+  /* Policy contribution levels */
+  --color-policy-encourages: #9fd88a;
+  --color-policy-encourages-icon: #1b5e20;
+  --color-policy-mentions: #d7efb4;
+  --color-policy-mentions-icon: #33691e;
+  --color-policy-silent: #fbe58a;
+  --color-policy-silent-icon: #6d5300;
+  --color-policy-limits: #fbc48f;
+  --color-policy-limits-icon: #8a3a00;
+  --color-policy-restricts: #f4a3a3;
+  --color-policy-restricts-icon: #8e1414;
+
   /* Custom breakpoints */
   --breakpoint-sm: 25.75rem; /* 412px */
   --breakpoint-md: 48rem; /* 768px */
@@ -507,6 +519,31 @@
 
   .filter-item {
     @apply bg-white p-2 border-gray-400 border-1 rounded-lg;
+  }
+
+  /* 5-level contribution of a policy to CCLA/CGD. */
+  .policy-contribution {
+    @apply flex-none inline-flex items-center justify-center size-7 rounded-full cursor-help;
+  }
+
+  .policy-contribution--encourages {
+    @apply bg-policy-encourages text-policy-encourages-icon;
+  }
+
+  .policy-contribution--mentions {
+    @apply bg-policy-mentions text-policy-mentions-icon;
+  }
+
+  .policy-contribution--silent {
+    @apply bg-policy-silent text-policy-silent-icon;
+  }
+
+  .policy-contribution--limits {
+    @apply bg-policy-limits text-policy-limits-icon;
+  }
+
+  .policy-contribution--restricts {
+    @apply bg-policy-restricts text-policy-restricts-icon;
   }
 
   .tippy-box[data-theme~='m4n-tooltip'] {
