@@ -12,6 +12,7 @@ from wagtail_footnotes import urls as footnotes_urls
 from m4n_knowledge_platform import views
 
 from m4n_knowledge_platform.needs_and_solutions_hub import urls as needs_and_solutions_hub_urls
+import wagtaildraftsharing.urls as wagtaildraftsharing_urls
 
 urlpatterns = [
     path("django-admin/", admin.site.urls),
@@ -21,7 +22,8 @@ urlpatterns = [
     path("newsletter/signup/", views.mailchimp_newsletter_signup, name="mailchimp_newsletter_signup"),
     path("export/<int:page_id>.md", views.page_export_markdown, name="page_export_markdown"),
     path("needs-and-solutions-hub/", include(needs_and_solutions_hub_urls)),
-    path('terms/', include('wagtailterms.urls'))
+    path('terms/', include('wagtailterms.urls')),
+    path("drafts/", include(wagtaildraftsharing_urls)),
 ]
 
 if settings.DEBUG:

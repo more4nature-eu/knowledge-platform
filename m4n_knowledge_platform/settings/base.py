@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "wagtail.documents",
     "wagtail.images",
     "wagtail.search",
+    'wagtaildraftsharing',
     "wagtail.admin",
     "wagtail_localize",
     "wagtail_localize.locales",  # This replaces "wagtail.locales"
