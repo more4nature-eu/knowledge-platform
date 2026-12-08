@@ -124,9 +124,13 @@
             <ul class="pt-5 font-sans">
             {% for policy in case_policies %}
                 <li class="list-inside list-disc ml-3">
+                    {% if policy.policy.url %}
                     <a href="{{ policy.policy.url }}" target="_blank" rel="noopener" class="rich-text min-w-80 mt-5 underlined-link underlined-link-white pl-3">
                         {{ policy.policy.title }}
                     </a>
+                    {% else %}
+                    <span class="rich-text min-w-80 mt-5 pl-3">{{ policy.policy.title }}</span>
+                    {% endif %}
                 </li>
             {% endfor %}
             </ul>
