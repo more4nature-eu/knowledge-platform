@@ -23,3 +23,6 @@ coverage
 
 # Local data management
 /management/
+
+# Local settings overrides
+m4n_knowledge_platform/settings/local.py
