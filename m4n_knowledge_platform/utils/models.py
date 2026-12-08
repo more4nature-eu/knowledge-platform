@@ -674,14 +674,18 @@ class BasePage(SocialFields, ListingFields, Page):
         Return a `PageQuerySet` of items related to this page via the
         `PageRelatedPage` through model, and are suitable for display.
         The result is ordered to match that specified by editors using
-        the 'page_related_pages' `InlinePanel`.
+        the 'page_related_pages' `InlinePanel`. In previews, draft pages
+        are included so editors can link drafts to each other.
         """
 
         # NOTE: avoiding values_list() here for compatibility with preview
         # See: https://github.com/wagtail/django-modelcluster/issues/30
         ordered_page_pks = tuple(item.page_id for item in self.page_related_pages.all())
+        pages = Page.objects.public().specific()
+        if not getattr(self, "_is_preview", False):
+            pages = pages.live()
         return order_by_pk_position(
-            Page.objects.live().public().specific(),
+            pages,
             pks=ordered_page_pks,
             exclude_non_matches=True,
         )
@@ -711,6 +715,10 @@ class BasePage(SocialFields, ListingFields, Page):
                     return soup.text
                 else:
                     return introduction_value
+
+    def serve_preview(self, request, *args, **kwargs):
+        self._is_preview = True
+        return super().serve_preview(request, *args, **kwargs)
 
     def get_context(self, request):
         context = super().get_context(request)
