@@ -13,13 +13,14 @@
             <div class="w-full overflow-x-auto">
                 <div class="flex flex-col w-full h-full group">
                     {% for attached_resource in page.page_attached_resources %}
-                        <a href="{{ attached_resource.url }}" target="_blank" rel="noopener" class="min-w-80 mt-5">
-                            <p class="font-bold font-sans"
-                            >{{ attached_resource.title }}</p>
+                        <div class="min-w-80 mt-5">
+                            <p class="font-bold font-sans">
+                                <a href="{{ attached_resource.url }}" target="_blank" rel="noopener" class="underlined-link underlined-link-blue">{{ attached_resource.title }}</a>
+                            </p>
                             <span class="font-sans text-grey-600">
                                 {{ attached_resource.description }}
                             </span>
-                        </a>
+                        </div>
                     {% endfor %}
                 </div>
             </div>
