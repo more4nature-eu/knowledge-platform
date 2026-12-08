@@ -7,6 +7,7 @@ Params
     eyebrow     - optional, small uppercase label above the title
     eyebrow_url - optional, makes the eyebrow a link (eg. back to the parent page)
     highlight   - optional, text appended to the title and highlighted on white (eg. a search query)
+    icon        - optional, icon template shown after the title (eg. "icons/binoculars.html")
 {% endcomment %}
 {% load wagtailcore_tags %}
 
@@ -19,7 +20,7 @@ Params
       </p>
       {% endif %}
       <h1 class="font-serif4 [word-spacing:-6px] font-bold text-[clamp(3rem,5vw,4.5rem)] leading-[1.1] break-words mb-5">
-        {{ title }}{% if highlight %} <mark class="bg-white text-m4n-neutral rounded-md px-3 box-decoration-clone">{{ highlight }}</mark>{% endif %}
+        {{ title }}{% if highlight %} <mark class="bg-white text-m4n-neutral rounded-md px-3 box-decoration-clone">{{ highlight }}</mark>{% endif %}{% if icon %} {% include icon with class="inline-block size-[0.9em] align-[-0.1em] ml-1" %}{% endif %}
       </h1>
       {% if intro %}
       <div class="font-sans text-lg md:text-xl leading-[1.5] text-white wrap-break-word [&_p]:mb-3 [&_p:last-child]:mb-0 [&_a]:underline">

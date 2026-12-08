@@ -1,13 +1,22 @@
+{% extends "base_page.html" %}
+{% load wagtailcore_tags i18n %}
 
-{% extends "base.html" %}
-
-{% block title %}Page not found{% endblock %}
+{% block title %}{% translate "Page not found" %}{% endblock title %}
 
 {% block body_class %}template-404{% endblock %}
 
 {% block content %}
-<h1>Page not found</h1>
+    {% translate "This page has flown the nest!" as banner_title %}
+    {% include "components/page-banner.html" with title=banner_title eyebrow="404" icon="icons/binoculars.html" %}
 
-<h2>Sorry, this page could not be found.</h2>
-{% endblock %}
-
+    <div class="site-padding site-container py-16 md:py-24">
+        <div class="md:max-w-[75%] font-sans text-lg md:text-xl leading-[1.5]">
+            <p class="mb-8">
+                {% translate "Sorry, this page could not be found. It may have been moved, renamed or is no longer available." %}
+            </p>
+            {% wagtail_site as current_site %}
+            {% translate "Fly back home" as home_title %}
+            {% include "components/button.html" with url=current_site.root_page.localized.url title=home_title arrow=True %}
+        </div>
+    </div>
+{% endblock content %}
