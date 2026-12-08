@@ -1,0 +1,23 @@
+{% load wagtailimages_tags %}
+
+{% image value.image format-jpeg width-1000 as image_1x_jpg %}
+{% image value.image format-jpeg width-2000 as image_2x_jpg %}
+{% image value.image format-webp width-1000 as image_1x_webp %}
+{% image value.image format-webp width-2000 as image_2x_webp %}
+<figure class="break-inside-avoid">
+    <picture>
+        <source srcset="{{ image_1x_webp.url }} 1x, {{ image_2x_webp.url }} 2x" type="image/webp" />
+        <source srcset="{{ image_1x_jpg.url }} 1x, {{ image_2x_jpg.url }} 2x" type="image/jpeg" />
+        <img
+            src="{{ image_1x_webp.url }}"
+            width="{{ image_1x_webp.width }}"
+            height="{{ image_1x_webp.height }}"
+            alt="{% firstof value.image_alt_text image_1x_webp.alt %}"
+            class="w-full h-auto"
+            loading="lazy"
+        />
+    </picture>
+    {% if value.caption %}
+        <figcaption class="flex {% if value.align %}{{ value.align }}{% else %}justify-center{% endif %} text-sm leading-6 pt-5">{{ value.caption }}</figcaption>
+    {% endif %}
+</figure>

@@ -52,6 +52,28 @@ class CaptionedImageBlock(blocks.StructBlock):
         template = "components/streamfield/blocks/image_block.html"
 
 
+CASE_IMAGE_POSITIONS = [
+    ("after_introduction", "After the introduction"),
+    ("after_issue", "After the case issue box"),
+    ("after_stakeholders", "After stakeholders"),
+    ("after_datasets", "After Citizen Generated Data"),
+    ("after_body", "After the body"),
+    ("after_contacts", "After case contacts"),
+]
+
+
+class PositionedImageBlock(CaptionedImageBlock):
+    position = blocks.ChoiceBlock(
+        choices=CASE_IMAGE_POSITIONS,
+        default="after_issue",
+        help_text="Section of the page after which the image is shown.",
+    )
+
+    class Meta:
+        icon = "image"
+        template = "components/streamfield/blocks/positioned_image_block.html"
+
+
 class InternalLinkBlock(blocks.StructBlock):
     page = blocks.PageChooserBlock()
     title = blocks.CharBlock(

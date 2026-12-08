@@ -18,7 +18,7 @@ from modelcluster.contrib.taggit import ClusterTaggableManager
 from taggit.models import TaggedItemBase
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, TabbedInterface, ObjectList
 from wagtail.fields import RichTextField, StreamField
-from m4n_knowledge_platform.utils.blocks import CaptionedImageBlock, InternalLinkBlock, ResourceLinkStreamBlock
+from m4n_knowledge_platform.utils.blocks import CaptionedImageBlock, InternalLinkBlock, PositionedImageBlock, ResourceLinkStreamBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
 from m4n_knowledge_platform.utils.models import BasePage
 from wagtail.fields import RichTextField
@@ -1263,6 +1263,13 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
         blank=True, features=["bold", "italic", "link"]
     )
 
+    section_images = StreamField(
+        [("image", PositionedImageBlock())],
+        blank=True,
+        help_text="Additional images shown after the chosen section of the page. "
+        "Images sharing a position are shown in the order listed here.",
+    )
+
     location = models.CharField(max_length=250, blank=True, null=True)
     location_label = models.CharField(
         max_length=255,
@@ -1289,6 +1296,7 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
 
     content_panels = ArticlePage.content_panels[0:1] +\
         ArticlePage.content_panels[4:-1] + [
+        FieldPanel("section_images"),
         InlinePanel("footnotes", label="Footnotes"),
         MultiFieldPanel(
             [
@@ -1374,6 +1382,13 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
     @property
     def table_of_contents(self):
         return table_of_contents_array(self.body)
+
+    @property
+    def section_images_by_position(self):
+        images = {}
+        for block in self.section_images:
+            images.setdefault(block.value["position"], []).append(block)
+        return images
 
     @property
     def location_struct(self):

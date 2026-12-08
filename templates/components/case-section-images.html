@@ -1,0 +1,11 @@
+{% load wagtailcore_tags %}
+
+{% if images %}
+<div class="site-padding site-container">
+    <div class="max-w-[872px] pb-10 md:pb-20 flex flex-col gap-10">
+        {% for block in images %}
+            {% include_block block %}
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
