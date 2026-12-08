@@ -121,7 +121,8 @@ class AuthorSnippet(models.Model):
 
 
 @register_snippet
-class CaseContactSnippet(models.Model):
+class CaseContactSnippet(ClusterableModel):
+    """A case contact, typically an institution, with any number of contact persons."""
     title = models.CharField(
         blank=False,
         max_length=255)
@@ -140,9 +141,14 @@ class CaseContactSnippet(models.Model):
         blank=True,
         help_text="Contact website",
     )
-    name = models.CharField(
-        blank=True,
-        max_length=255)
+
+    panels = [
+        FieldPanel("title"),
+        FieldPanel("image"),
+        FieldPanel("email"),
+        FieldPanel("url"),
+        InlinePanel("persons", label="Contact persons"),
+    ]
 
     def __str__(self):
         return self.title
@@ -150,6 +156,32 @@ class CaseContactSnippet(models.Model):
     class Meta:
         verbose_name = "case contact"
         verbose_name_plural = "case contacts"
+
+
+class CaseContactPerson(Orderable):
+    contact = ParentalKey(
+        "utils.CaseContactSnippet",
+        on_delete=models.CASCADE,
+        related_name="persons",
+    )
+    name = models.CharField(max_length=255)
+    email = models.EmailField(
+        blank=True,
+        help_text="Person email",
+    )
+    url = models.URLField(
+        blank=True,
+        help_text="Institutional profile URL",
+    )
+
+    panels = [
+        FieldPanel("name"),
+        FieldPanel("email"),
+        FieldPanel("url"),
+    ]
+
+    def __str__(self):
+        return self.name
 
 
 @register_snippet

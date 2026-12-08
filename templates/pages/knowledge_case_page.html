@@ -148,7 +148,7 @@
         <h2 id="stakeholders" class="font-serif4 font-bold text-3xl lg:text-6xl mb-4 h2-anchor">{% translate "Stakeholders" %}</h2>
         <div class="grid grid-cols-1 {% if stakeholders|length > 1 %}sm:grid-cols-2{% endif %} gap-5">
             {% for stakeholder in stakeholders %}
-                {% include "components/card--box.html" with title=stakeholder.title description=stakeholder.description badge=stakeholder.get_stakeholder_type_display url=stakeholder.url external=True bg_color="var(--color-m4n-blue-100)" badge_color="var(--color-m4n-blue-200)" %}
+                {% include "components/card--box.html" with title=stakeholder.title description=stakeholder.description badge=stakeholder.stakeholder_type_label url=stakeholder.url external=True bg_color="var(--color-m4n-blue-100)" badge_color="var(--color-m4n-blue-200)" %}
             {% endfor %}
         </div>
     </div>
@@ -159,7 +159,7 @@
 {% include "components/case-section-images.html" with images=section_images.after_stakeholders %}
 
 {% with datasets=page.page_attached_datasets %}
-{% if datasets %}
+{% if page.cgd_intro or datasets %}
 <div class="site-padding site-container">
     <div class="max-w-[872px] pb-10 md:pb-20">
         <h2 id="datasets" class="font-serif4 font-bold text-3xl lg:text-6xl mb-4 h2-anchor">{% translate "Citizen Generated Data" %}</h2>
@@ -169,11 +169,13 @@
         </div>
         {% endif %}
 
+        {% if datasets %}
         <div class="grid grid-cols-1 {% if datasets|length > 1 %}sm:grid-cols-2{% endif %} gap-5">
             {% for dataset in datasets %}
                 {% include "components/card--box.html" with title=dataset.title description=dataset.description badge=dataset.source url=dataset.url external=True bg_color="var(--color-m4n-neutral)" badge_color="var(--color-grey-100)" text_color="white" badge_text_color="var(--color-m4n-neutral)" %}
             {% endfor %}
         </div>
+        {% endif %}
     </div>
 </div>
 {% endif %}
@@ -195,7 +197,7 @@
         <div class="grid grid-cols-1 {% if contacts|length > 1 %}sm:grid-cols-2{% endif %} gap-5">
             {% for contact in contacts %}
                 {% image contact.contact.image format-webp fill-60x60 gray as contact_avatar %}
-                {% include "components/card--box.html" with title=contact.contact.title email=contact.contact.email name=contact.contact.name image=contact_avatar url=contact.contact.url external=True bg_color="var(--color-m4n-blue-100)" %}
+                {% include "components/card--contact.html" with contact=contact.contact image=contact_avatar bg_color="var(--color-m4n-blue-100)" %}
             {% endfor %}
         </div>
     </div>

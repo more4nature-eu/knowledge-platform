@@ -134,6 +134,13 @@ class KnowledgeCaseStakeholder(models.Model):
     def __str__(self):
         return self.title
 
+    @property
+    def stakeholder_type_label(self):
+        """Display label for the type, empty when undefined so no pill is shown."""
+        if self.stakeholder_type == "undefined":
+            return ""
+        return self.get_stakeholder_type_display()
+
 @register_snippet
 class KnowledgeArticleLicense(models.Model):
     title = models.CharField(blank=False, max_length=255)
@@ -1398,7 +1405,11 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
 
     @property
     def page_contacts(self):
-        return CaseContact.objects.filter(page_id=self.pk)
+        return (
+            CaseContact.objects.filter(page_id=self.pk)
+            .select_related("contact__image")
+            .prefetch_related("contact__persons")
+        )
 
     @property
     def page_policies(self):

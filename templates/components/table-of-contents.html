@@ -23,7 +23,7 @@
             <a class="underlined-link underlined-link-blue" href="#stakeholders">{% translate "Stakeholders" %}</a>
         </li>
     {% endif %}
-    {% if page.page_attached_datasets %}
+    {% if page.cgd_intro or page.page_attached_datasets %}
         <li class="nav_item">
             <a class="underlined-link underlined-link-blue" href="#datasets">{% translate "Citizen Generated Data" %}</a>
         </li>

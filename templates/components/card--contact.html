@@ -1,0 +1,67 @@
+{% comment %}
+Case contact card, styled like card--box.
+
+The institution and each of its persons follow the same pattern: the name
+links to the URL (if any) and the email is shown underneath as a mailto: link.
+
+Params
+    contact      - required, CaseContactSnippet
+    image        - optional wagtail avatar
+    bg_color     - optional, css bg color value (defaults to article-card grey)
+{% endcomment %}
+{% load i18n %}
+
+<div data-print-keep-together class="flex flex-col w-full h-full">
+    <div
+        class="article-card h-full w-full"
+        style="{% if bg_color %}background-color: {{ bg_color }};{% endif %}"
+    >
+        <div class="p-7 w-full h-full flex flex-col gap-3">
+            {% if image %}
+                <img
+                    src="{{ image.url }}"
+                    width="{{ image.width }}"
+                    height="{{ image.height }}"
+                    alt="{{ image.alt }}"
+                    class="w-12 h-12 rounded-full"
+                />
+            {% endif %}
+            <div>
+                <p class="text-lg md:text-xl font-bold font-sans title">
+                    {% if contact.url %}
+                        <a href="{{ contact.url }}" target="_blank" rel="noopener" class="underlined-link underlined-link-current">{{ contact.title }}</a>
+                    {% else %}
+                        {{ contact.title }}
+                    {% endif %}
+                </p>
+                {% if contact.email %}
+                    <p class="text-grey-700 pt-2.5 leading-6 font-sans text-sm">
+                        <a href="mailto:{{ contact.email }}" class="underlined-link underlined-link-current">{{ contact.email }}</a>
+                    </p>
+                {% endif %}
+            </div>
+            {% with persons=contact.persons.all %}
+            {% if persons %}
+                <ul class="flex flex-col gap-3 pt-3 border-t border-grey-200" aria-label="{% translate 'Contact persons' %}">
+                    {% for person in persons %}
+                        <li class="font-sans text-sm leading-6">
+                            <p class="font-bold">
+                                {% if person.url %}
+                                    <a href="{{ person.url }}" target="_blank" rel="noopener" class="underlined-link underlined-link-current">{{ person.name }}</a>
+                                {% else %}
+                                    {{ person.name }}
+                                {% endif %}
+                            </p>
+                            {% if person.email %}
+                                <p class="text-grey-700">
+                                    <a href="mailto:{{ person.email }}" class="underlined-link underlined-link-current">{{ person.email }}</a>
+                                </p>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</div>

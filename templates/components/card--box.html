@@ -8,10 +8,6 @@ Params
     description  - optional
     url          - optional, link target. Makes the whole card a link if
                    set.
-                   If email is also set, url only
-                   applies to the title and email is shown as its own
-                   mailto: link.
-    email        - optional,
     external     - optional bool, opens url in a new tab
     image        - optional wagtail avatar
     label        - optional small label shown above the title
@@ -20,7 +16,7 @@ Params
 {% endcomment %}
 
 <div data-print-keep-together class="flex flex-col w-full h-full">
-    {% if url and not email %}
+    {% if url %}
     <a
         href="{{ url }}"
         {% if external %}target="_blank" rel="noopener"{% endif %}
@@ -51,26 +47,12 @@ Params
                 {% endif %}
                 {% if title %}
                     <p class="text-lg md:text-xl font-bold font-sans title" style="{% if text_color %}color: {{ text_color }};{% endif %}">
-                        {% if url and email %}
-                            <a href="{{ url }}" {% if external %}target="_blank" rel="noopener"{% endif %} class="underlined-link underlined-link-current">{{ title }}</a>
-                        {% else %}
-                            {{ title }}
-                        {% endif %}
-                    </p>
-                {% endif %}
-                {% if email %}
-                    <p class="text-grey-700 pt-2.5 leading-6 font-sans text-sm" style="{% if text_color %}color: {{ text_color }};{% endif %}">
-                        <a href="mailto:{{ email }}" class="underlined-link underlined-link-current">{{ email }}</a>
+                        {{ title }}
                     </p>
                 {% endif %}
                 {% if description %}
                     <p class="text-grey-700 pt-2.5 leading-6 font-sans text-sm" style="{% if text_color %}color: {{ text_color }};{% endif %}">
                         {{ description }}
-                    </p>
-                {% endif %}
-                {% if name %}
-                    <p class="text-grey-700 pt-2.5 leading-6 font-sans text-sm" style="{% if text_color %}color: {{ text_color }};{% endif %}">
-                        {{ name }}
                     </p>
                 {% endif %}
             </div>
@@ -80,7 +62,7 @@ Params
                 </p>
             {% endif %}
         </div>
-    {% if url and not email %}
+    {% if url %}
     </a>
     {% else %}
     </div>
