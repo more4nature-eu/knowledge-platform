@@ -258,12 +258,16 @@
             {% endif %}
 
             <div class="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,20rem)] gap-x-10 gap-y-10  lg:gap-y-14 justify-between">
+                {% for statistic in page.get_case_statistics %}
+                {% if statistic.statistic %}
                 <div class="flex flex-col gap-2 text-center items-center border-t-2 border-m4n-neutral pt-3 lg:pt-6">
                     <div class="text-m4n-neutral text-6xl lg:text-8xl font-serif4">
-                        {{ page.get_cases_count }}
+                        {{ statistic.statistic }}
                     </div>
-                    <div class="text-lg md:text-xl font-serif4">{% translate "Cases" %}</div>
+                    <div class="text-lg md:text-xl font-serif4">{{ statistic.description }}</div>
                 </div>
+                {% endif %}
+                {% endfor %}
                 {% for block in page.working_with_statistics %}
                 <div class="flex flex-col gap-2 text-center items-center border-t-2 border-m4n-neutral pt-3 lg:pt-6">
                     <div class="text-m4n-neutral text-6xl lg:text-8xl font-serif4">

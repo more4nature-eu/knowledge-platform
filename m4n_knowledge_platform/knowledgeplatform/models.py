@@ -6,17 +6,18 @@ from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.conf import settings
 from django import forms
 from django.db import models
-from django.db.models.functions import Coalesce
+from django.db.models.functions import Coalesce, Lower, Trim
 from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import redirect
 from django.template.defaultfilters import slugify
+from django.utils.translation import gettext_lazy as _
 
 from modelcluster.fields import ParentalKey, ParentalManyToManyField
 from modelcluster.models import ClusterableModel
 from modelcluster.contrib.taggit import ClusterTaggableManager
 from taggit.models import TaggedItemBase
-from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, TabbedInterface, ObjectList
+from wagtail.admin.panels import FieldPanel, FieldRowPanel, InlinePanel, MultiFieldPanel, TabbedInterface, ObjectList
 from wagtail import blocks
 from wagtail.fields import RichTextField, StreamField
 from m4n_knowledge_platform.utils.blocks import CaptionedImageBlock, InternalLinkBlock, MissionItemBlock, PositionedImageBlock, ResourceLinkStreamBlock
@@ -1009,6 +1010,15 @@ class KnowledgeHubHomePage(BasePage):
     )
 
     working_with_title = models.CharField(max_length=255, blank=True)
+    override_case_statistics = models.BooleanField(
+        default=False,
+        help_text="Show the numbers below instead of counting them from the published cases, eg. while cases are still being uploaded. Numbers left blank are still counted.",
+    )
+    cases_count_override = models.PositiveIntegerField(null=True, blank=True, verbose_name="Cases")
+    citizen_science_initiatives_count_override = models.PositiveIntegerField(
+        null=True, blank=True, verbose_name="Citizen science initiatives"
+    )
+    authorities_count_override = models.PositiveIntegerField(null=True, blank=True, verbose_name="Authorities")
     working_with_statistics = StreamField(
         [("statistic", SnippetChooserBlock("utils.Statistic"))],
         blank=True,
@@ -1056,6 +1066,15 @@ class KnowledgeHubHomePage(BasePage):
         MultiFieldPanel(
             [
                 FieldPanel("working_with_title", heading="Title"),
+                FieldPanel("override_case_statistics"),
+                FieldRowPanel(
+                    [
+                        FieldPanel("cases_count_override"),
+                        FieldPanel("citizen_science_initiatives_count_override"),
+                        FieldPanel("authorities_count_override"),
+                    ],
+                    heading="Case statistics override",
+                ),
                 FieldPanel("working_with_statistics", heading="Additional statistics"),
             ],
             heading="Who we are working with section",
@@ -1081,11 +1100,47 @@ class KnowledgeHubHomePage(BasePage):
     def get_case_listing_page(self):
         return self.get_case_listing_children().first()
 
-    def get_cases_count(self):
+    def get_case_pages(self):
         case_listing_page = self.get_case_listing_page()
         if not case_listing_page:
-            return 0
-        return KnowledgeHubCasePage.objects.child_of(case_listing_page).live().public().count()
+            return KnowledgeHubCasePage.objects.none()
+        return KnowledgeHubCasePage.objects.child_of(case_listing_page).live().public()
+
+    def get_cases_count(self):
+        return self.get_case_pages().count()
+
+    def get_stakeholders_count(self, stakeholder_type):
+        """Distinct stakeholders of a type across the published cases, the same stakeholder can take part in several cases."""
+        return (
+            KnowledgeCaseStakeholder.objects.filter(page__in=self.get_case_pages(), stakeholder_type=stakeholder_type)
+            .annotate(normalised_title=Lower(Trim("title")))
+            .values("normalised_title")
+            .distinct()
+            .count()
+        )
+
+    def get_case_statistics(self):
+        """Case statistics for the "working with" section, counted from the cases unless overridden."""
+        statistics = [
+            (self.cases_count_override, self.get_cases_count, _("Cases")),
+            (
+                self.citizen_science_initiatives_count_override,
+                lambda: self.get_stakeholders_count("citizen-science-initiative"),
+                _("Citizen science initiatives"),
+            ),
+            (
+                self.authorities_count_override,
+                lambda: self.get_stakeholders_count("authority"),
+                _("Authorities"),
+            ),
+        ]
+        return [
+            {
+                "statistic": override if self.override_case_statistics and override is not None else count(),
+                "description": description,
+            }
+            for override, count, description in statistics
+        ]
 
     def get_resource_listings(self):
         return [
