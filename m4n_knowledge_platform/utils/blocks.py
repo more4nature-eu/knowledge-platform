@@ -54,7 +54,7 @@ class CaptionedImageBlock(blocks.StructBlock):
             ("natural", "Original proportions (no frame)"),
         ],
         default="cover",
-        help_text="How the image is sized within the 872x580 frame.",
+        help_text="How the image is sized within its frame, which may crop it.",
     )
 
     class Meta:

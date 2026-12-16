@@ -1,0 +1,33 @@
+{% load wagtailimages_tags %}
+{% comment %}
+Main image of a page, from a CaptionedImageBlock value, sized according to its fit setting
+
+Params
+    image_value - required, the CaptionedImageBlock value
+{% endcomment %}
+{% image image_value.image format-jpeg width-1000 as page_image_1x_jpg %}
+{% image image_value.image format-jpeg width-2000 as page_image_2x_jpg %}
+{% image image_value.image format-webp width-1000 as page_image_1x_webp %}
+{% image image_value.image format-webp width-2000 as page_image_2x_webp %}
+<div class="w-full {% if image_value.fit == 'natural' %}flex justify-center{% elif image_value.fit != 'contain' %}overflow-hidden max-h-[350px] md:max-h-[400px] lg:max-h-[640px]{% endif %}">
+    <picture class="{% if image_value.fit == 'natural' %}contents{% else %}block{% endif %}">
+        <source srcset="{{ page_image_1x_webp.url }} 1x, {{ page_image_2x_webp.url }} 2x" type="image/webp" />
+        <source srcset="{{ page_image_1x_jpg.url }} 1x, {{ page_image_2x_jpg.url }} 2x" type="image/jpeg" />
+        <img
+            src="{{ page_image_1x_webp.url }}"
+            width="{{ page_image_1x_webp.width }}"
+            height="{{ page_image_1x_webp.height }}"
+            alt="{% firstof image_value.image_alt_text page_image_1x_webp.alt %}"
+            {% if image_value.fit == "contain" %}
+            class="aspect-video w-full max-h-[350px] md:max-h-[400px] lg:max-h-[640px] object-contain"
+            {% elif image_value.fit == "natural" %}
+            class="max-w-full h-auto max-h-[350px] md:max-h-[400px] lg:max-h-[640px] object-contain"
+            {% else %}
+            class="aspect-video w-full object-cover"
+            {% if page_image_1x_webp.focal_point %}
+            style="{{ page_image_1x_webp.object_position_style }}"
+            {% endif %}
+            {% endif %}
+        />
+    </picture>
+</div>
