@@ -1,8 +1,10 @@
+import html
 import re
 from typing import Optional
 
 from django import template
 from django.template.defaultfilters import slugify
+from django.utils.html import escape, format_html, strip_tags
 from django.utils.safestring import mark_safe
 from django.db.models import Model
 from django.http.request import QueryDict
@@ -228,3 +230,52 @@ def inline_richtext(value):
     html = re.sub(r'</p>\s*<p[^>]*>', ' ', html)
     html = re.sub(r'^<p[^>]*>|</p>$', '', html.strip())
     return mark_safe(html.strip())
+
+
+# Glossary terms written as "Full name [ACRONYM]"
+TERM_ACRONYM_RE = re.compile(r"^(?P<name>.+?)\s*\[(?P<acronym>[^\]]+)\]\s*$")
+
+
+def load_term_acronyms():
+    from wagtailterms.models import Term
+
+    acronyms = {}
+    for term in Term.objects.filter(live=True, term__contains="["):
+        match = TERM_ACRONYM_RE.match(term.term)
+        if match:
+            acronyms[match["acronym"]] = format_html(
+                '<strong>{}</strong><br><span class="font-normal">{}</span>',
+                match["name"],
+                html.unescape(strip_tags(term.definition)).strip(),
+            )
+    return acronyms
+
+
+def get_term_acronyms(context):
+    """Glossary acronyms and their tooltip content, loaded once per request."""
+    # Cached on the request, as render_context isn't shared with included templates
+    request = context.get("request")
+    if request is None:
+        return load_term_acronyms()
+    if not hasattr(request, "_term_acronyms"):
+        request._term_acronyms = load_term_acronyms()
+    return request._term_acronyms
+
+
+@register.simple_tag(takes_context=True)
+def term_tooltips(context, text):
+    """Escape the text and add a tooltip with the glossary definition to the acronyms in it, eg. CGD."""
+    acronyms = get_term_acronyms(context)
+    text = escape(text)
+    if not acronyms:
+        return mark_safe(text)
+
+    pattern = r"\b(" + "|".join(re.escape(acronym) for acronym in sorted(acronyms, key=len, reverse=True)) + r")\b"
+
+    def add_tooltip(match):
+        return (
+            '<abbr class="no-underline cursor-help border-b border-dotted border-current" tabindex="0" '
+            f'data-tippy-content="{escape(acronyms[match[1]])}">{match[1]}</abbr>'
+        )
+
+    return mark_safe(re.sub(pattern, add_tooltip, text))
