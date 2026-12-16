@@ -61,18 +61,10 @@
                 {% endif %}
             </div>
         {% endif %}
-
-        {% if page.introduction %}
-        <div class="rich-text pt-5 font-sans">
-            {{ page.introduction|richtext }}
-        </div>
-        {% endif %}
     </div>
 </div>
 
 {% with section_images=page.section_images_by_position %}
-
-{% include "components/case-section-images.html" with images=section_images.after_introduction %}
 
 {% if page.image or page.case_issue or page.page_policies %}
 <div class="site-padding site-container">
@@ -123,6 +115,19 @@
     </div>
 </div>
 {% endif %}
+
+{% if page.has_summary_section %}
+<div class="site-padding site-container">
+    <div class="max-w-[872px] pb-10 md:pb-20">
+        <h2 id="summary" class="font-serif4 font-bold text-3xl lg:text-6xl mb-4 h2-anchor">{% translate "Summary" %}</h2>
+        <div class="rich-text pt-5 font-sans">
+            {{ page.introduction|richtext }}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% include "components/case-section-images.html" with images=section_images.after_introduction %}
 
 {% include "components/case-section-images.html" with images=section_images.after_issue %}
 

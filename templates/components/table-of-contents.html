@@ -18,6 +18,11 @@
             <a class="underlined-link underlined-link-blue" href="#policies">{% translate "Policies addressed" %}</a>
         </li>
     {% endif %}
+    {% if page.has_summary_section %}
+        <li class="nav_item">
+            <a class="underlined-link underlined-link-blue" href="#summary">{% translate "Summary" %}</a>
+        </li>
+    {% endif %}
     {% if page.page_stakeholders %}
         <li class="nav_item">
             <a class="underlined-link underlined-link-blue" href="#stakeholders">{% translate "Stakeholders" %}</a>

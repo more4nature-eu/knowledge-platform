@@ -1355,6 +1355,10 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
     template = "pages/knowledge_case_page.html"
     display_table_of_contents = models.BooleanField(default=True)
     display_body = models.BooleanField(default=False)
+    display_summary = models.BooleanField(
+        default=True,
+        help_text="Show the introduction as the \"Summary\" section, below the case issue box.",
+    )
     display_date = models.BooleanField(default=False)
     parent_page_types = ["knowledgeplatform.KnowledgeHubCaseListingPage"]
     tags = ClusterTaggableManager(through=KnowledgeCaseTag, blank=True)
@@ -1400,6 +1404,7 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
                 FieldPanel("display_date"),
                 FieldPanel("display_table_of_contents"),
                 FieldPanel("display_body"),
+                FieldPanel("display_summary"),
             ],
             heading="Display options",
         ),
@@ -1526,6 +1531,11 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
     @property
     def page_attached_datasets(self):
         return KnowledgeCaseAttachedDataset.objects.filter(page_id=self.pk)
+
+    @property
+    def has_summary_section(self):
+        """The introduction is shown as the "Summary" section, below the case issue box."""
+        return self.display_summary and bool(self.introduction)
 
     @property
     def page_stakeholders(self):
