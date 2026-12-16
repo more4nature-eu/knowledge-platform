@@ -356,6 +356,15 @@ class LargeListItem(blocks.StructBlock):
         template = "components/streamfield/blocks/large_list_item.html"
 
 
+class MissionItemBlock(blocks.StructBlock):
+    title = blocks.CharBlock(max_length=255)
+    subtitle = blocks.CharBlock(max_length=255, required=False)
+
+    class Meta:
+        icon = "list-ul"
+        template = "components/streamfield/blocks/mission_item_block.html"
+
+
 class LargeListBlock(blocks.StructBlock):
     heading = blocks.CharBlock(
         icon="title"

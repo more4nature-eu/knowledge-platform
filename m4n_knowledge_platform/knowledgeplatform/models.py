@@ -19,7 +19,7 @@ from taggit.models import TaggedItemBase
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, TabbedInterface, ObjectList
 from wagtail import blocks
 from wagtail.fields import RichTextField, StreamField
-from m4n_knowledge_platform.utils.blocks import CaptionedImageBlock, InternalLinkBlock, PositionedImageBlock, ResourceLinkStreamBlock
+from m4n_knowledge_platform.utils.blocks import CaptionedImageBlock, InternalLinkBlock, MissionItemBlock, PositionedImageBlock, ResourceLinkStreamBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
 from m4n_knowledge_platform.utils.models import BasePage
 from wagtail.fields import RichTextField
@@ -984,6 +984,18 @@ class KnowledgeHubHomePage(BasePage):
         max_length=255,
         default="Our mission and strategy")
     mission_intro = RichTextField(blank=True)
+    mission_image = models.ForeignKey(
+        "images.CustomImage",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Wide image shown below the items.",
+    )
+    mission_items = StreamField(
+        [("item", MissionItemBlock())],
+        blank=True,
+    )
 
     # Resources
     resources_title = models.CharField(blank=False,
@@ -1028,6 +1040,8 @@ class KnowledgeHubHomePage(BasePage):
             [
                 FieldPanel("mission_title"),
                 FieldPanel("mission_intro"),
+                FieldPanel("mission_items", heading="Items"),
+                FieldPanel("mission_image"),
             ],
             heading="Mission",
         ),

@@ -1,0 +1,8 @@
+{# Subgrid shares the title row across items, so subtitles start at the same height #}
+<div class="grid grid-cols-[auto_1fr] grid-rows-subgrid row-span-2 gap-x-4 gap-y-3 border-t-2 border-m4n-neutral pt-12 font-sans text-m4n-neutral">
+    <span class="size-3.5 rounded-full bg-m4n-neutral mt-[5px]" aria-hidden="true"></span>
+    <h3 class="font-serif4 text-xl font-bold leading-[1.2] max-w-[14ch]">{{ value.title }}</h3>
+    {% if value.subtitle %}
+        <p class="col-start-2 mb-0 text-base font-semibold leading-[1.4]">{{ value.subtitle }}</p>
+    {% endif %}
+</div>

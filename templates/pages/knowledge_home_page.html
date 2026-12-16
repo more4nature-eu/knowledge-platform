@@ -211,6 +211,43 @@
   {% endfor %}
 </div>
 
+<!-- Mission and strategy -->
+{% if page.mission_intro or page.mission_image or page.mission_items %}
+<section class="site-container site-padding py-10 lg:py-20" aria-labelledby="mission-title">
+  <h2 id="mission-title" class="font-serif4 text-3xl lg:text-6xl font-bold leading-[1.15] max-w-2xl mb-10">{{ page.mission_title }}</h2>
+  {% if page.mission_intro %}
+  <div class="md:max-w-[70%] text-2xl font-sans leading-[1.2]">
+    {{ page.mission_intro|richtext }}
+  </div>
+  {% endif %}
+  {% if page.mission_items %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 mt-12 lg:mt-16">
+    {% for item in page.mission_items %}
+      {% include_block item %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if page.mission_image %}
+    {% image page.mission_image format-jpeg width-1400 as mission_image_1x_jpg %}
+    {% image page.mission_image format-jpeg width-2800 as mission_image_2x_jpg %}
+    {% image page.mission_image format-webp width-1400 as mission_image_1x_webp %}
+    {% image page.mission_image format-webp width-2800 as mission_image_2x_webp %}
+    <picture>
+        <source srcset="{{ mission_image_1x_webp.url }} 1x, {{ mission_image_2x_webp.url }} 2x" type="image/webp" />
+        <source srcset="{{ mission_image_1x_jpg.url }} 1x, {{ mission_image_2x_jpg.url }} 2x" type="image/jpeg" />
+        <img
+            src="{{ mission_image_1x_webp.url }}"
+            width="{{ mission_image_1x_webp.width }}"
+            height="{{ mission_image_1x_webp.height }}"
+            alt="{{ mission_image_1x_webp.alt }}"
+            class="w-full h-auto mt-12 lg:mt-16"
+            loading="lazy"
+        />
+    </picture>
+  {% endif %}
+</section>
+{% endif %}
+
     {% if page.working_with_title or page.working_with_statistics %}
     <div class="w-full bg-m4n-green-punch text-m4n-neutral mt-20 py-20 text-center">
         <div class="site-padding site-container">
