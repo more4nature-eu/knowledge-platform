@@ -270,9 +270,15 @@ class PolicySnippet(ClusterableModel):
 
     summary = RichTextField(blank=True, features=["bold", "italic", "link"])
 
+    show_on_policy_analysis_page = models.BooleanField(
+        default=False,
+        help_text="List this policy on the policy analysis page. It is still shown in the cases that address it.",
+    )
+
     panels = [
         FieldPanel("title"),
         FieldPanel("slug"),
+        FieldPanel("show_on_policy_analysis_page"),
         FieldPanel("policy_type"),
         FieldPanel("adoption_year"),
         FieldPanel("jurisdiction"),

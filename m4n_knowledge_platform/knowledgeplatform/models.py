@@ -1256,6 +1256,7 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
 
         base_queryset = (
             PolicySnippet.objects
+            .filter(show_on_policy_analysis_page=True)
             .select_related("policy_type")
             .prefetch_related("topics", "official_texts__language", "assessments", "policies__page")
             .order_by(models.F("adoption_year").desc(nulls_last=True), "title")
