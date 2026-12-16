@@ -2,6 +2,7 @@ import json
 import re
 import string
 from typing import override
+from bs4 import BeautifulSoup
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.conf import settings
 from django import forms
@@ -26,6 +27,7 @@ from m4n_knowledge_platform.utils.models import BasePage
 from wagtail.fields import RichTextField
 from wagtail.models import Orderable, Page, TranslatableMixin
 from wagtail.search import index
+from wagtail.rich_text import expand_db_html
 from wagtail.snippets.models import register_snippet
 from wagtailterms.models import Term
 from wagtailgeowidget import geocoders
@@ -1531,6 +1533,13 @@ class KnowledgeHubCasePage(ArticlePage, ClusterableModel):
     @property
     def page_attached_datasets(self):
         return KnowledgeCaseAttachedDataset.objects.filter(page_id=self.pk)
+
+    @property
+    def card_summary(self):
+        """Plain text of the case issue for the case cards, or of the introduction if there is no issue."""
+        if self.case_issue:
+            return BeautifulSoup(expand_db_html(self.case_issue), "html.parser").get_text(" ", strip=True)
+        return self.plain_introduction
 
     @property
     def has_summary_section(self):

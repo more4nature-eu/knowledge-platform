@@ -21,11 +21,13 @@
             <p class="card-title title">
                 {% firstof page.listing_title page.title %}
             </p>
-            {% if page.plain_introduction %}
+            {% with summary=page.card_summary %}
+            {% if page.listing_summary or summary %}
             <p class="card-text pt-2.5">
-                {% firstof page.listing_summary page.plain_introduction|truncatewords:50 %}
+                {% firstof page.listing_summary summary|truncatewords:50 %}
             </p>
             {% endif %}
+            {% endwith %}
             <div class="flex flex-row flex-wrap gap-2 mt-5">
                 {% if page.topic %}
                     <div class="pill text-m4n-neutral leading-6 mt-5" style="background-color:{% if page.topic.color_hex %} {{ page.topic.color_hex }} {% else %} white {% endif %};">
