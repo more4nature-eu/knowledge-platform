@@ -154,6 +154,19 @@ class LinkStreamBlock(blocks.StreamBlock):
 class QuoteBlock(blocks.StructBlock):
     quote = blocks.TextBlock(form_classname="title")
     attribution = blocks.CharBlock(required=False)
+    background = blocks.ChoiceBlock(
+        choices=[
+            ("none", "None"),
+            ("dark", "Dark"),
+            ("info", "Info"),
+            ("success", "Success"),
+            ("warning", "Warning"),
+            ("danger", "Danger"),
+        ],
+        default="none",
+        required=False,
+        help_text="Info, success, warning and danger use the same colours as the alerts.",
+    )
 
     class Meta:
         icon = "openquote"

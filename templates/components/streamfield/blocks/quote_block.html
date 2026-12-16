@@ -1,12 +1,25 @@
-
-<div class="mb-10 md:mb-20 last:mb-0">
-    <p class="font-serif4 text-xl md:text-2xl font-semibold text-center mb-8 md:mb-10 mx-4 md:mx-8">
-        "{{ value.quote }}"
-    </p>
-    {% if value.attribution %}
-        <p class="font-sans text-base md:text-xl font-medium text-right italic mb-8 md:mb-10">
-            {{ value.attribution }}
-        </p>
+{% with background=value.background|default:"none" %}
+<figure data-print-keep-together class="mb-10 md:mb-20 last:mb-0 break-inside-avoid
+    {% if background != 'none' %}rounded-lg p-10{% endif %}
+    {% if background == 'dark' %}
+        bg-m4n-neutral text-white
+    {% elif background == 'info' %}
+        bg-m4n-blue-100 shadow-sm text-m4n-neutral
+    {% elif background == 'success' %}
+        bg-m4n-green-100 shadow-sm text-m4n-neutral
+    {% elif background == 'warning' %}
+        bg-m4n-orange-100 shadow-sm text-m4n-neutral
+    {% elif background == 'danger' %}
+        bg-m4n-red-100 shadow-sm text-m4n-neutral
     {% endif %}
-</div>
-
+">
+    <blockquote class="font-serif4 text-lg md:text-xl font-semibold text-center mx-4 md:mx-8">
+        "{{ value.quote }}"
+    </blockquote>
+    {% if value.attribution %}
+        <figcaption class="font-sans text-sm md:text-base font-medium text-right italic mt-6 md:mt-8">
+            {{ value.attribution }}
+        </figcaption>
+    {% endif %}
+</figure>
+{% endwith %}
