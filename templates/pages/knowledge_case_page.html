@@ -136,9 +136,9 @@
 <div class="site-padding site-container">
     <div class="max-w-[872px] pb-10 md:pb-20">
         <h2 id="stakeholders" class="font-serif4 font-bold text-3xl lg:text-6xl mb-4 h2-anchor">{% translate "Stakeholders" %}</h2>
-        <div class="grid grid-cols-1 {% if stakeholders|length > 1 %}sm:grid-cols-2{% endif %} gap-5">
+        <div class="grid grid-cols-1 {% if stakeholders|length > 1 %}sm:grid-cols-2{% endif %} {% if stakeholders|length > 2 %}lg:grid-cols-3{% endif %} gap-3">
             {% for stakeholder in stakeholders %}
-                {% include "components/card--box.html" with title=stakeholder.title description=stakeholder.description badge=stakeholder.stakeholder_type_label url=stakeholder.url external=True bg_color="var(--color-m4n-blue-100)" badge_color="var(--color-m4n-blue-200)" %}
+                {% include "components/card--stakeholder.html" with stakeholder=stakeholder bg_color="var(--color-m4n-blue-100)" %}
             {% endfor %}
         </div>
     </div>

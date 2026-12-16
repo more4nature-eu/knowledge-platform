@@ -1,0 +1,33 @@
+{% comment %}
+Case stakeholder card, styled like card--contact.
+
+The name links to the URL (if any), with the stakeholder type and the
+description underneath as small text.
+
+Params
+    stakeholder  - required, KnowledgeCaseStakeholder
+    bg_color     - optional, css bg color value (defaults to article-card grey)
+{% endcomment %}
+
+<div data-print-keep-together class="flex flex-col w-full h-full">
+    <div
+        class="article-card h-full w-full"
+        style="{% if bg_color %}background-color: {{ bg_color }};{% endif %}"
+    >
+        <div class="p-5 w-full h-full flex flex-col gap-1.5">
+            <p class="text-base md:text-lg font-bold font-sans leading-snug title">
+                {% if stakeholder.url %}
+                    <a href="{{ stakeholder.url }}" target="_blank" rel="noopener" class="underlined-link underlined-link-current">{{ stakeholder.title }}</a>
+                {% else %}
+                    {{ stakeholder.title }}
+                {% endif %}
+            </p>
+            {% if stakeholder.stakeholder_type_label %}
+                <p class="text-grey-700 font-sans text-sm leading-6">{{ stakeholder.stakeholder_type_label }}</p>
+            {% endif %}
+            {% if stakeholder.description %}
+                <p class="text-grey-700 font-sans text-sm leading-6">{{ stakeholder.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
