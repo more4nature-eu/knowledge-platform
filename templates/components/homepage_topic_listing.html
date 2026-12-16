@@ -7,7 +7,7 @@
       <div class="flex flex-row items-center px-1 py-1.5">
           <div class="rounded-full p-2" style="background-color: {{ page.topic.color_hex }};">
             <img class="block" src="{{ topic_icon.url }}" class="object-scale-down" width="35px" height="35px" /></div>
-          <a href="{% pageurl page %}" class="underlined-link underlined-link-blue font-serif4 text-2xl lg:text-4xl my-0 ml-[40px]">{{ page.localized.title }}</a>
+          <a href="{% pageurl page %}" class="hover-underlined-link font-serif4 text-2xl lg:text-4xl my-0 ml-[40px]">{{ page.localized.title }}</a>
       </div>
       <div class="mb-0 font-sans mt-5 text-lg md:max-w-[80%] md:ml-[100px]">
         {{page.localized.introduction |richtext }}

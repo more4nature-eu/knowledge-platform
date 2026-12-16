@@ -10,51 +10,51 @@
     <ul class="nav_list{% if compact %} nav_list_compact{% endif %}">
     {% if page.case_issue %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#issue">{% translate "Case issue" %}</a>
+            <a class="hover-underlined-link" href="#issue">{% translate "Case issue" %}</a>
         </li>
     {% endif %}
     {% if page.page_policies %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#policies">{% translate "Policies addressed" %}</a>
+            <a class="hover-underlined-link" href="#policies">{% translate "Policies addressed" %}</a>
         </li>
     {% endif %}
     {% if page.has_summary_section %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#summary">{% translate "Summary" %}</a>
+            <a class="hover-underlined-link" href="#summary">{% translate "Summary" %}</a>
         </li>
     {% endif %}
     {% if page.page_stakeholders %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#stakeholders">{% translate "Stakeholders" %}</a>
+            <a class="hover-underlined-link" href="#stakeholders">{% translate "Stakeholders" %}</a>
         </li>
     {% endif %}
     {% if page.cgd_intro or page.page_attached_datasets %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#datasets">{% translate "Citizen Generated Data" %}</a>
+            <a class="hover-underlined-link" href="#datasets">{% translate "Citizen Generated Data" %}</a>
         </li>
     {% endif %}
     {% if page.display_body %}
         {% for item, value in page.table_of_contents %}
             <li class="nav_item">
-                <a class="underlined-link underlined-link-blue" href="#{{ value }}">{{ item }} </a>
+                <a class="hover-underlined-link" href="#{{ value }}">{{ item }} </a>
             </li>
         {% endfor %}
     {% endif %}
     {% if page.page_contacts %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#contacts">{% translate "Case contacts" %}</a>
+            <a class="hover-underlined-link" href="#contacts">{% translate "Case contacts" %}</a>
         </li>
     {% endif %}
     {% if page.page_attached_resources %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#relevant-resources"> {% translate "Relevant resources" %}</a>
+            <a class="hover-underlined-link" href="#relevant-resources"> {% translate "Relevant resources" %}</a>
         </li>
     {% endif %}
     {% if page.related_pages %}
         <li class="nav_item">
-            <a class="underlined-link underlined-link-blue" href="#read-more">{% translate "Read more" %}</a>
+            <a class="hover-underlined-link" href="#read-more">{% translate "Read more" %}</a>
         </li>
     {% endif %}
     </ul>
-    <a class="underlined-link underlined-link-blue back_to_top" href="#">{% translate "Back to top" %}</a>
+    <a class="hover-underlined-link back_to_top" href="#">{% translate "Back to top" %}</a>
 </nav>

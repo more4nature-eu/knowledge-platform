@@ -47,7 +47,7 @@ Params
                 {% endif %}
                 {% if title %}
                     <p class="text-lg md:text-xl font-bold font-sans title" style="{% if text_color %}color: {{ text_color }};{% endif %}">
-                        {{ title }}
+                        {% if url %}<span class="underlined-link underlined-link-current">{{ title }}</span>{% else %}{{ title }}{% endif %}
                     </p>
                 {% endif %}
                 {% if description %}

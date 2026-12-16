@@ -515,21 +515,28 @@
       @apply hover:text-m4n-blue-300;
   }
 
+  /* Links in content, always underlined like the links in rich text */
   .underlined-link {
     transition: 300ms ease-in-out;
-    @apply underline-offset-2 decoration-m4n-blue-300/0 hover:underline hover:underline-offset-5;
+    @apply underline underline-offset-4 decoration-[1.5px];
   }
 
   .underlined-link-blue {
-    @apply hover:decoration-m4n-blue-300/100;
+    @apply decoration-m4n-blue-200 hover:decoration-m4n-blue-300;
   }
 
   .underlined-link-white {
-    @apply hover:decoration-white/100;
+    @apply decoration-white/50 hover:decoration-white;
   }
 
   .underlined-link-current {
-    @apply hover:decoration-current;
+    @apply decoration-current/40 hover:decoration-current;
+  }
+
+  /* Navigation links (table of contents, footer, headings), underlined on hover only */
+  .hover-underlined-link {
+    transition: 300ms ease-in-out;
+    @apply underline-offset-2 decoration-transparent hover:underline hover:underline-offset-5 hover:decoration-current;
   }
 
   .btn {
