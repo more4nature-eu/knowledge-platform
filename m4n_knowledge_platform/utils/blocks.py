@@ -46,6 +46,16 @@ class CaptionedImageBlock(blocks.StructBlock):
         ],
         default="justify-center",
     )
+    fit = blocks.ChoiceBlock(
+        required=False,
+        choices=[
+            ("cover", "Crop to fill the frame"),
+            ("contain", "Fit inside the frame (no cropping)"),
+            ("natural", "Original proportions (no frame)"),
+        ],
+        default="cover",
+        help_text="How the image is sized within the 872x580 frame.",
+    )
 
     class Meta:
         icon = "image"
@@ -63,6 +73,8 @@ CASE_IMAGE_POSITIONS = [
 
 
 class PositionedImageBlock(CaptionedImageBlock):
+    # Positioned images are always shown at their original proportions
+    fit = None
     position = blocks.ChoiceBlock(
         choices=CASE_IMAGE_POSITIONS,
         default="after_issue",
