@@ -44,7 +44,7 @@ class ArticlePage(BasePage):
         blank=True,
         max_num=1,
     )
-    body = StreamField(StoryBlock())
+    body = StreamField(StoryBlock(), blank=True)
     featured_section_title = models.TextField(blank=True)
 
     search_fields = BasePage.search_fields + [
