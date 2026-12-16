@@ -1,10 +1,10 @@
-{% load wagtailcore_tags wagtailimages_tags i18n %}
+{% load wagtailcore_tags wagtailimages_tags i18n util_tags %}
 
 <div data-print-keep-together class="flex flex-col h-min w-full break-inside-avoid">
-    <article class="rounded-md mb-3 bg-gray-100 duration-600 ease-in-out hover:shadow-md/10 hover:scale-101">
+    <article class="rounded-md mb-3 bg-gray-100 duration-600 ease-in-out hover:shadow-md/10">
         <div class="p-7 w-full h-full flex flex-col gap-5">
             <div>
-                <h2 class="card-title">{{ policy.title }}</h2>
+                <h2 class="card-title">{% term_tooltips policy.title %}</h2>
 
                 {% if policy.jurisdiction or policy.adoption_year %}
                 <p class="font-sans text-base pt-2.5">
@@ -53,12 +53,12 @@
                     <summary class="flex flex-row items-center justify-between gap-3 cursor-pointer select-none p-4 font-bold text-sm text-gray-600 list-none [&::-webkit-details-marker]:hidden">
                         <span class="flex flex-row items-center gap-3">
                             {% include "icons/arrow-solid-right.html" with class="flex-none size-3 duration-300 group-open/assessment:rotate-90" %}
-                            {{ assessment.title }}
+                            <span>{% term_tooltips assessment.title %}</span>
                         </span>
                         <span class="policy-contribution policy-contribution--{{ assessment.contribution }}"
                             tabindex="0"
                             data-tippy-content="<strong>{{ level.label }}</strong><br><span class=&quot;font-normal&quot;>{{ level.description }}</span>">
-                            {% include "icons/policy-contribution.html" with level=assessment.contribution class="size-4" %}
+                            {% include "icons/policy-contribution.html" with level=assessment.contribution class="size-3.5" %}
                             <span class="sr-only">{{ level.label }}</span>
                         </span>
                     </summary>

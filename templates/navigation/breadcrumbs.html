@@ -14,7 +14,7 @@
                             <a
                             href="{% pageurl ancestor_page %}"
                             class="breadcrumb_link">
-                                {% firstof ancestor_page.listing_title ancestor_page.title %}
+                                {% firstof ancestor_page.breadcrumb_title ancestor_page.listing_title ancestor_page.title %}
                             </a>
                         <span class="ml-3">></span>
                     </li>
@@ -28,7 +28,7 @@
                     <a
                     href=""
                     class="breadcrumb_link">
-                        {{ page.title }}
+                        {% firstof page.breadcrumb_title page.title %}
                     </a>
             </li>
         </ol>

@@ -97,6 +97,22 @@ class ListingFields(models.Model):
         )
     ]
 
+
+# Shorter title for the breadcrumbs, for pages with long titles
+class BreadcrumbFields(models.Model):
+    breadcrumb_title = models.CharField(
+        max_length=255,
+        blank=True,
+        help_text="Shorter title shown in the breadcrumbs, eg. 'Home'. If left blank, the listing title or the page title is used.",
+    )
+
+    class Meta:
+        abstract = True
+
+    promote_panels = [
+        FieldPanel("breadcrumb_title"),
+    ]
+
 @register_snippet
 class AuthorSnippet(models.Model):
     title = models.CharField(blank=False, max_length=255)
@@ -270,9 +286,15 @@ class PolicySnippet(ClusterableModel):
 
     summary = RichTextField(blank=True, features=["bold", "italic", "link"])
 
+    show_on_policy_analysis_page = models.BooleanField(
+        default=False,
+        help_text="List this policy on the policy analysis page. It is still shown in the cases that address it.",
+    )
+
     panels = [
         FieldPanel("title"),
         FieldPanel("slug"),
+        FieldPanel("show_on_policy_analysis_page"),
         FieldPanel("policy_type"),
         FieldPanel("adoption_year"),
         FieldPanel("jurisdiction"),
@@ -647,7 +669,7 @@ class SystemMessagesSettings(BaseSiteSetting):
 
 # Apply default cache headers on this page model's serve method.
 @method_decorator(get_default_cache_control_decorator(), name="serve")
-class BasePage(SocialFields, ListingFields, Page):
+class BasePage(SocialFields, ListingFields, BreadcrumbFields, Page):
     show_in_menus_default = True
 
     appear_in_search_results = models.BooleanField(
@@ -661,6 +683,7 @@ class BasePage(SocialFields, ListingFields, Page):
 
     promote_panels = (
         Page.promote_panels
+        + BreadcrumbFields.promote_panels
         + SocialFields.promote_panels
         + ListingFields.promote_panels
         + [

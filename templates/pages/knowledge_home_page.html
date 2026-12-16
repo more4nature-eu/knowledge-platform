@@ -34,6 +34,24 @@
         </div>
       </a>
       {% endif %}
+      {% if page.introduction_image %}
+        {% image page.introduction_image format-jpeg width-1000 as intro_image_1x_jpg %}
+        {% image page.introduction_image format-jpeg width-2000 as intro_image_2x_jpg %}
+        {% image page.introduction_image format-webp width-1000 as intro_image_1x_webp %}
+        {% image page.introduction_image format-webp width-2000 as intro_image_2x_webp %}
+        <picture>
+            <source srcset="{{ intro_image_1x_webp.url }} 1x, {{ intro_image_2x_webp.url }} 2x" type="image/webp" />
+            <source srcset="{{ intro_image_1x_jpg.url }} 1x, {{ intro_image_2x_jpg.url }} 2x" type="image/jpeg" />
+            <img
+                src="{{ intro_image_1x_webp.url }}"
+                width="{{ intro_image_1x_webp.width }}"
+                height="{{ intro_image_1x_webp.height }}"
+                alt="{{ intro_image_1x_webp.alt }}"
+                class="max-w-full h-auto"
+                loading="lazy"
+            />
+        </picture>
+      {% endif %}
     </div>
 </div>
 {% endif %}
@@ -188,10 +206,47 @@
   <div class="md:max-w-[70%] text-2xl font-sans leading-[1.2] mb-10">
     {{ page.thematic_areas_intro|richtext }}
   </div>
-  {% for topic_page in page.get_topic_page_children.specific %}
+  {% for topic_page in page.get_ordered_topic_pages %}
     {% include "components/homepage_topic_listing.html" with page=topic_page %}
   {% endfor %}
 </div>
+
+<!-- Mission and strategy -->
+{% if page.mission_intro or page.mission_image or page.mission_items %}
+<section class="site-container site-padding py-10 lg:py-20" aria-labelledby="mission-title">
+  <h2 id="mission-title" class="font-serif4 text-3xl lg:text-6xl font-bold leading-[1.15] max-w-2xl mb-10">{{ page.mission_title }}</h2>
+  {% if page.mission_intro %}
+  <div class="md:max-w-[70%] text-2xl font-sans leading-[1.2]">
+    {{ page.mission_intro|richtext }}
+  </div>
+  {% endif %}
+  {% if page.mission_items %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 mt-12 lg:mt-16">
+    {% for item in page.mission_items %}
+      {% include_block item %}
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if page.mission_image %}
+    {% image page.mission_image format-jpeg width-1400 as mission_image_1x_jpg %}
+    {% image page.mission_image format-jpeg width-2800 as mission_image_2x_jpg %}
+    {% image page.mission_image format-webp width-1400 as mission_image_1x_webp %}
+    {% image page.mission_image format-webp width-2800 as mission_image_2x_webp %}
+    <picture>
+        <source srcset="{{ mission_image_1x_webp.url }} 1x, {{ mission_image_2x_webp.url }} 2x" type="image/webp" />
+        <source srcset="{{ mission_image_1x_jpg.url }} 1x, {{ mission_image_2x_jpg.url }} 2x" type="image/jpeg" />
+        <img
+            src="{{ mission_image_1x_webp.url }}"
+            width="{{ mission_image_1x_webp.width }}"
+            height="{{ mission_image_1x_webp.height }}"
+            alt="{{ mission_image_1x_webp.alt }}"
+            class="w-full h-auto mt-12 lg:mt-16"
+            loading="lazy"
+        />
+    </picture>
+  {% endif %}
+</section>
+{% endif %}
 
     {% if page.working_with_title or page.working_with_statistics %}
     <div class="w-full bg-m4n-green-punch text-m4n-neutral mt-20 py-20 text-center">
@@ -203,12 +258,16 @@
             {% endif %}
 
             <div class="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,20rem)] gap-x-10 gap-y-10  lg:gap-y-14 justify-between">
+                {% for statistic in page.get_case_statistics %}
+                {% if statistic.statistic %}
                 <div class="flex flex-col gap-2 text-center items-center border-t-2 border-m4n-neutral pt-3 lg:pt-6">
                     <div class="text-m4n-neutral text-6xl lg:text-8xl font-serif4">
-                        {{ page.get_cases_count }}
+                        {{ statistic.statistic }}
                     </div>
-                    <div class="text-lg md:text-xl font-serif4">{% translate "Cases" %}</div>
+                    <div class="text-lg md:text-xl font-serif4">{{ statistic.description }}</div>
                 </div>
+                {% endif %}
+                {% endfor %}
                 {% for block in page.working_with_statistics %}
                 <div class="flex flex-col gap-2 text-center items-center border-t-2 border-m4n-neutral pt-3 lg:pt-6">
                     <div class="text-m4n-neutral text-6xl lg:text-8xl font-serif4">

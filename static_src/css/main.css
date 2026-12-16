@@ -41,6 +41,8 @@
   --color-m4n-green-100: #F9F8D8;
   --color-m4n-green-200: #E1E692;
   --color-m4n-green-300: #5E9492;
+  /* Danger alerts and quotes */
+  --color-m4n-red-100: #F9E4E1;
   --color-error-message: #e6473a;
   --color-success-message: #478032;
   --color-marker: #ffff0080;
@@ -558,11 +560,12 @@
 
   /* 5-level contribution of a policy to CCLA/CGD. */
   .policy-contribution {
-    @apply flex-none inline-flex items-center justify-center size-7 rounded-full cursor-help;
+    @apply flex-none inline-flex items-center justify-center size-6 rounded-full cursor-help;
   }
 
+  /* Strongest levels are filled with the icon colour, the rest use the lighter colour */
   .policy-contribution--encourages {
-    @apply bg-policy-encourages text-policy-encourages-icon;
+    @apply bg-policy-encourages-icon text-white;
   }
 
   .policy-contribution--mentions {
@@ -578,7 +581,7 @@
   }
 
   .policy-contribution--restricts {
-    @apply bg-policy-restricts text-policy-restricts-icon;
+    @apply bg-policy-restricts-icon text-white;
   }
 
   .tippy-box[data-theme~='m4n-tooltip'] {
