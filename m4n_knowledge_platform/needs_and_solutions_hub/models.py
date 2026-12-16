@@ -13,6 +13,7 @@ from wagtail.fields import RichTextField
 from wagtail_localize.fields import TranslatableField, SynchronizedField
 
 from ..knowledgeplatform.models import FilterableListingMixin, KnowledgeArticlePage
+from ..utils.models import BreadcrumbFields
 
 from .forms import make_question_form
 from .wizard import QuestionWizard
@@ -104,7 +105,8 @@ class Question(TranslatableMixin, Orderable, ClusterableModel):
         verbose_name_plural = "Questions"
 
 
-class NeedsAndSolutionsHubIndexPage(FilterableListingMixin, Page):
+class NeedsAndSolutionsHubIndexPage(FilterableListingMixin, BreadcrumbFields, Page):
+    promote_panels = Page.promote_panels + BreadcrumbFields.promote_panels
 
     template = "needs_and_solutions_hub/index.html"
     search_results_template = "needs_and_solutions_hub/search_results.html"
@@ -198,7 +200,8 @@ class FilterPageTag(TaggedItemBase):
         related_name='tagged_items',
     )
 
-class NeedsAndSolutionsHubFilterPage(FilterableListingMixin, Page):
+class NeedsAndSolutionsHubFilterPage(FilterableListingMixin, BreadcrumbFields, Page):
+    promote_panels = Page.promote_panels + BreadcrumbFields.promote_panels
     template = "needs_and_solutions_hub/wizard_result.html"
 
     tags = ClusterTaggableManager(through="FilterPageTag",
@@ -256,7 +259,8 @@ class NeedsAndSolutionsHubFilterPage(FilterableListingMixin, Page):
         ).order_by('-common_tags', '-first_published_at')
 
 
-class NeedsAndSolutionsHubSurveyPage(Page, ClusterableModel):
+class NeedsAndSolutionsHubSurveyPage(BreadcrumbFields, Page, ClusterableModel):
+    promote_panels = Page.promote_panels + BreadcrumbFields.promote_panels
     need_description = RichTextField(blank=True, help_text="The need shown in the grid on the needs and solutions hub index page")
 
     results_explanation = RichTextField(blank=True, help_text="The explanatory paragraph shown above the results on the final page.")

@@ -33,7 +33,7 @@ from wagtailgeowidget.helpers import geosgeometry_str_to_struct
 from wagtailgeowidget.panels import GeoAddressPanel, LeafletPanel
 
 from ..news.models import ArticlePage, NewsListingPage
-from ..utils.models import ArticleTopic, AuthorSnippet, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet
+from ..utils.models import ArticleTopic, AuthorSnippet, BreadcrumbFields, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet
 
 from m4n_knowledge_platform.utils.templatetags.util_tags import table_of_contents_array, format_heading_id
 
@@ -880,9 +880,11 @@ class KnowledgeHubListingPage(FilterableListingMixin, NewsListingPage):
         verbose_name = "article listing page"
 
 
-class KnowledgeHubTopicPage(FilterableListingMixin, Page):
+class KnowledgeHubTopicPage(FilterableListingMixin, BreadcrumbFields, Page):
 
     template = "pages/knowledge_listing_page.html"
+
+    promote_panels = Page.promote_panels + BreadcrumbFields.promote_panels
 
     # Intro text
     introduction = RichTextField(blank=True)
