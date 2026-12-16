@@ -206,7 +206,7 @@
   <div class="md:max-w-[70%] text-2xl font-sans leading-[1.2] mb-10">
     {{ page.thematic_areas_intro|richtext }}
   </div>
-  {% for topic_page in page.get_topic_page_children.specific %}
+  {% for topic_page in page.get_ordered_topic_pages %}
     {% include "components/homepage_topic_listing.html" with page=topic_page %}
   {% endfor %}
 </div>

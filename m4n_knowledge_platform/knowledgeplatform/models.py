@@ -17,6 +17,7 @@ from modelcluster.models import ClusterableModel
 from modelcluster.contrib.taggit import ClusterTaggableManager
 from taggit.models import TaggedItemBase
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, TabbedInterface, ObjectList
+from wagtail import blocks
 from wagtail.fields import RichTextField, StreamField
 from m4n_knowledge_platform.utils.blocks import CaptionedImageBlock, InternalLinkBlock, PositionedImageBlock, ResourceLinkStreamBlock
 from wagtail.snippets.blocks import SnippetChooserBlock
@@ -972,6 +973,11 @@ class KnowledgeHubHomePage(BasePage):
         max_length=255,
         default="Thematic areas")
     thematic_areas_intro = RichTextField(blank=True)
+    thematic_areas_order = StreamField(
+        [("topic", blocks.PageChooserBlock(page_type="knowledgeplatform.KnowledgeHubTopicPage"))],
+        blank=True,
+        help_text="Order in which the thematic areas are shown. Thematic areas not listed here are shown afterwards, in the page tree order.",
+    )
 
     # Mission - TODO move to about page?
     mission_title = models.CharField(blank=False,
@@ -1014,6 +1020,7 @@ class KnowledgeHubHomePage(BasePage):
             [
                 FieldPanel("thematic_areas_title"),
                 FieldPanel("thematic_areas_intro"),
+                FieldPanel("thematic_areas_order", heading="Order"),
             ],
             heading="Thematic areas",
         ),
@@ -1043,6 +1050,16 @@ class KnowledgeHubHomePage(BasePage):
 
     def get_topic_page_children(self):
         return self.get_children().type(KnowledgeHubTopicPage).live()
+
+    def get_ordered_topic_pages(self):
+        """Topic pages in the order set in thematic_areas_order, followed by the rest in tree order."""
+        # Compare by translation key so the order also applies to translations of this page
+        order = {}
+        for block in self.thematic_areas_order:
+            if block.value:
+                order.setdefault(block.value.translation_key, len(order))
+        topic_pages = list(self.get_topic_page_children().specific())
+        return sorted(topic_pages, key=lambda topic_page: order.get(topic_page.translation_key, len(order)))
 
     def get_case_listing_children(self):
         return self.get_children().type(KnowledgeHubCaseListingPage).live()
