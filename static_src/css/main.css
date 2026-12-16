@@ -462,8 +462,7 @@
     transform: scale(101%);
   }
 
-  .case-map-marker,
-  .case-map-cluster {
+  .case-map-marker {
     background: transparent !important;
     border: none !important;
   }

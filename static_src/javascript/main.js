@@ -14,9 +14,6 @@ import 'tom-select/dist/css/tom-select.css';
 
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet.markercluster/dist/MarkerCluster.css';
-import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
-import 'leaflet.markercluster'; // L.markerClusterGroup
 
 // main.css is imported last always to override
 import '../css/main.css';

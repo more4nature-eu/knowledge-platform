@@ -22,24 +22,13 @@ class CaseListingMap {
       maxZoom: 19,
     }).addTo(this.map);
 
-    this.clusterGroup = L.markerClusterGroup({
-      iconCreateFunction: (cluster) => L.divIcon({
-        className: 'case-map-cluster',
-        html: `
-          <div class="flex h-10 w-10 items-center justify-center rounded-full border border-grey-600 bg-white">
-            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-grey-800">
-              <span class="font-semibold text-white">${cluster.getChildCount()}</span>
-            </div>
-          </div>
-        `,
-        iconSize: [40, 40],
-      }),
-    });
+    // Every case has its own marker, they are not grouped into clusters
+    this.markerGroup = L.featureGroup();
     this.cases.forEach((caseItem) => this.addMarker(caseItem));
-    this.map.addLayer(this.clusterGroup);
+    this.map.addLayer(this.markerGroup);
 
     if (this.cases.length > 0) {
-      this.map.fitBounds(this.clusterGroup.getBounds(), { padding: [24, 24] });
+      this.map.fitBounds(this.markerGroup.getBounds(), { padding: [24, 24] });
     } else {
       this.map.setView(DEFAULT_CENTER, DEFAULT_ZOOM);
     }
@@ -66,7 +55,7 @@ class CaseListingMap {
     marker.on('mouseover', () => this.highlightListItem(caseItem.id, true));
     marker.on('mouseout', () => this.highlightListItem(caseItem.id, false));
 
-    this.clusterGroup.addLayer(marker);
+    this.markerGroup.addLayer(marker);
   }
 
   highlightListItem(caseId, highlighted) {
