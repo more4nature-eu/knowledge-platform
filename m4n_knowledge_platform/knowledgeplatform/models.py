@@ -958,6 +958,14 @@ class KnowledgeHubHomePage(BasePage):
         min_num=0,
         max_num=1,
     )
+    introduction_image = models.ForeignKey(
+        "images.CustomImage",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Shown below the introduction text and the link.",
+    )
 
     # Thematic areas
     thematic_areas_title = models.CharField(blank=False,
@@ -1001,6 +1009,7 @@ class KnowledgeHubHomePage(BasePage):
         ),
         FieldPanel("introduction"),
         FieldPanel("discover_more_page"),
+        FieldPanel("introduction_image"),
         MultiFieldPanel(
             [
                 FieldPanel("thematic_areas_title"),
