@@ -1214,9 +1214,15 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
     template = "pages/knowledge_policy_analysis_page.html"
 
     introduction = RichTextField(blank=True, help_text="Shown in the banner, above the policies.")
+    filters_note = RichTextField(
+        blank=True,
+        features=["bold", "italic", "link", "ul", "ol"],
+        help_text="Short text shown below the filters, above the policies.",
+    )
 
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
+        FieldPanel("filters_note"),
     ]
 
     # Topic filter value for cross-cutting policies
