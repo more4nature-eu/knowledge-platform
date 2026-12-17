@@ -35,7 +35,7 @@ from wagtailgeowidget.helpers import geosgeometry_str_to_struct
 from wagtailgeowidget.panels import GeoAddressPanel, LeafletPanel
 
 from ..news.models import ArticlePage, NewsListingPage
-from ..utils.models import ArticleTopic, AuthorSnippet, BreadcrumbFields, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet
+from ..utils.models import POLICY_CONTRIBUTION_LEVELS, ArticleTopic, AuthorSnippet, BreadcrumbFields, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet
 
 from m4n_knowledge_platform.utils.templatetags.util_tags import table_of_contents_array, format_heading_id
 
@@ -1219,7 +1219,7 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
     filters_note = RichTextField(
         blank=True,
         features=["bold", "italic", "link", "ul", "ol"],
-        help_text="Short text shown below the filters, above the policies.",
+        help_text="Short text shown in the legend, in the bottom right corner of the page.",
     )
 
     content_panels = Page.content_panels + [
@@ -1320,6 +1320,7 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
         context["filters"] = filters
         context["has_filters"] = any(filters.values())
         context["cross_cutting"] = self.CROSS_CUTTING
+        context["contribution_levels"] = POLICY_CONTRIBUTION_LEVELS
 
         paginator, page, _object_list, is_paginated = FilterableListingMixin.paginate_queryset(
             self, queryset, request

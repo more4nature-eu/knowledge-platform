@@ -1,0 +1,22 @@
+{% load wagtailcore_tags i18n %}
+
+{% if page.filters_note %}
+<div class="text-grey-700 mb-5 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul,&_ol]:pl-5 [&_ul,&_ol]:mb-2 [&_ul:last-child,&_ol:last-child]:mb-0 [&_li]:mb-1">
+    {{ page.filters_note|richtext }}
+</div>
+{% endif %}
+
+<h3 class="font-bold mb-3">{% translate "Contribution to compliance" %}</h3>
+<ul class="flex flex-col gap-3">
+    {% for key, level in contribution_levels.items %}
+    <li class="flex flex-row items-start gap-3">
+        <span class="policy-contribution policy-contribution--{{ key }} cursor-auto">
+            {% include "icons/policy-contribution.html" with level=key class="size-3.5" %}
+        </span>
+        <span>
+            <span class="block font-bold">{{ level.label }}</span>
+            <span class="block text-grey-700 leading-5">{{ level.description }}</span>
+        </span>
+    </li>
+    {% endfor %}
+</ul>
