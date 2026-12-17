@@ -31,10 +31,25 @@ function initComponent(ComponentClass) {
 }
 
 function initTooltips() {
-    tippy("[data-tippy-content]", {
+    const options = {
         allowHTML: true,
         interactive: true,
         theme: 'm4n-tooltip'
+    };
+    const triggers = [...document.querySelectorAll("[data-tippy-content]")];
+    tippy(triggers.filter((trigger) => !trigger.closest("summary")), options);
+
+    // Inside a collapsible header, a tap is a click on the header, which toggles the section
+    // instead of showing the tooltip: open these on click too, without toggling the section,
+    // and keep the tooltip out of the header so tapping it doesn't toggle the section either
+    const summaryTriggers = triggers.filter((trigger) => trigger.closest("summary"));
+    summaryTriggers.forEach((trigger) => {
+        trigger.addEventListener("click", (event) => event.preventDefault());
+    });
+    tippy(summaryTriggers, {
+        ...options,
+        trigger: "mouseenter focus click",
+        appendTo: () => document.body,
     });
 }
 
