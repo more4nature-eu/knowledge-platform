@@ -1221,6 +1221,7 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
         blank=True,
         features=["bold", "italic", "link", "ul", "ol", "term"],
     )
+    legend_intro = models.CharField(max_length=255, blank=True)
 
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
@@ -1228,6 +1229,7 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
             [
                 FieldPanel("explanation_title", heading="Title"),
                 FieldPanel("filters_note", heading="Description"),
+                FieldPanel("legend_intro", heading="Legend introduction"),
             ],
             heading="Explanation",
             help_text="Collapsible section below the filters. The description is followed by the legend of the "
