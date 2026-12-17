@@ -154,6 +154,14 @@ services:
 # to be processed by Upsun.
 # More information: https://docs.upsun.com/routes/
 routes:
-  "https://{default}/":
+  "https://more4nature.eu/":
+    type: upstream
+    upstream: "knowledge-platform:http"
+    primary: true
+  "https://www.more4nature.eu/":
+    type: redirect
+    to: "https://more4nature.eu/"
+  # Old domain, redirected by the app (CANONICAL_HOST, REDIRECT_HOSTS) to keep the path
+  "https://knowledge.more4nature.eu/":
     type: upstream
     upstream: "knowledge-platform:http"
