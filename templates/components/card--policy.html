@@ -48,7 +48,7 @@
             {% if assessments %}
             <div class="flex flex-col gap-2">
                 {% for assessment in assessments %}
-                {% with level=assessment.contribution_level %}
+                {% with level=contribution_levels|get_item:assessment.contribution %}
                 <details class="group/assessment font-sans text-sm bg-white rounded-lg">
                     <summary class="flex flex-row items-center justify-between gap-3 cursor-pointer select-none p-4 font-bold text-sm text-gray-600 list-none [&::-webkit-details-marker]:hidden">
                         <span class="flex flex-row items-center gap-3">
@@ -56,8 +56,9 @@
                             <span>{% term_tooltips assessment.title %}</span>
                         </span>
                         <span class="policy-contribution policy-contribution--{{ assessment.contribution }}"
+                            style="background-color: {{ level.color }}; color: {{ level.icon_color }};"
                             tabindex="0"
-                            data-tippy-content="<strong>{{ level.label }}</strong><br><span class=&quot;font-normal&quot;>{{ level.description }}</span>">
+                            data-tippy-content="<strong>{{ level.label|force_escape|force_escape }}</strong><br><span class=&quot;font-normal&quot;>{{ level.description|force_escape|force_escape }}</span>">
                             {% include "icons/policy-contribution.html" with level=assessment.contribution class="size-3.5" %}
                             <span class="sr-only">{{ level.label }}</span>
                         </span>
@@ -105,7 +106,7 @@
                 {% for topic in policy.topics.all %}
                 {% if topic.icon %}
                 <div class="inline-flex items-center justify-center size-9 rounded-full shadow-md cursor-help" style="background-color: {{ topic.color_hex }};"
-                    tabindex="0" data-tippy-content="{{ topic.title|force_escape }}">
+                    tabindex="0" data-tippy-content="{{ topic.title|force_escape|force_escape }}">
                     {% image topic.icon format-webp as pill_image %}
                     <img class="block max-h-[22px] object-scale-down" src="{{ pill_image.url }}" width="22" alt=""/>
                     <span class="sr-only">{% translate "Thematic area" %}: {{ topic.title }}</span>
@@ -119,7 +120,7 @@
 
                 {% if policy.policy_type %}
                 <div class="pill text-white leading-6 bg-m4n-neutral max-h-[37px]{% if policy.policy_type.description %} cursor-help{% endif %}"
-                    {% if policy.policy_type.description %}tabindex="0" data-tippy-content="<strong>{{ policy.policy_type.title|force_escape }}</strong><br><span class=&quot;font-normal&quot;>{{ policy.policy_type.description|force_escape }}</span>"{% else %}title="{% translate 'Policy type' %}"{% endif %}>
+                    {% if policy.policy_type.description %}tabindex="0" data-tippy-content="<strong>{{ policy.policy_type.title|force_escape|force_escape }}</strong><br><span class=&quot;font-normal&quot;>{{ policy.policy_type.description|force_escape|force_escape }}</span>"{% else %}title="{% translate 'Policy type' %}"{% endif %}>
                     <div class="px-1 py-1.5 text-xs font-bold">{{ policy.policy_type }}</div>
                 </div>
                 {% endif %}

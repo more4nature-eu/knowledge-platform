@@ -48,18 +48,6 @@
   --color-marker: #ffff0080;
   --color-m4n-green-punch: #e4ea80;
 
-  /* Policy contribution levels */
-  --color-policy-encourages: #9fd88a;
-  --color-policy-encourages-icon: #1b5e20;
-  --color-policy-mentions: #d7efb4;
-  --color-policy-mentions-icon: #33691e;
-  --color-policy-silent: #fbe58a;
-  --color-policy-silent-icon: #6d5300;
-  --color-policy-limits: #fbc48f;
-  --color-policy-limits-icon: #8a3a00;
-  --color-policy-restricts: #f4a3a3;
-  --color-policy-restricts-icon: #8e1414;
-
   /* Custom breakpoints */
   --breakpoint-sm: 25.75rem; /* 412px */
   --breakpoint-md: 48rem; /* 768px */
@@ -535,58 +523,6 @@
     }
   }
 
-  /* Page legend, see page-legend.js */
-  .page-legend {
-    @apply fixed bottom-4 right-4 z-40 flex flex-col items-end;
-  }
-
-  .page-legend-open {
-    @apply inline-flex items-center justify-center size-12 rounded-full bg-m4n-neutral text-white;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
-    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-
-    &:hover,
-    &:focus-visible {
-      transform: translateY(-2px) scale(1.05);
-      box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .page-legend-open {
-      transition: none;
-    }
-  }
-
-  .page-legend.is-open .page-legend-open {
-    @apply hidden;
-  }
-
-  .page-legend-panel {
-    @apply hidden flex-col bg-white text-m4n-neutral rounded-lg shadow-lg border border-grey-200;
-    width: min(22rem, calc(100vw - 2rem));
-    max-height: min(32rem, calc(100dvh - 2rem));
-    transform-origin: bottom right;
-  }
-
-  .page-legend.is-open .page-legend-panel {
-    @apply flex;
-    animation: page-legend-in 0.3s ease-out;
-  }
-
-  @keyframes page-legend-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.5rem) scale(0.97);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .page-legend.is-open .page-legend-panel {
-      animation: none;
-    }
-  }
-
   .case-map-marker {
     background: transparent !important;
     border: none !important;
@@ -694,28 +630,8 @@
     @apply flex-none inline-flex items-center justify-center size-6 rounded-full cursor-help;
   }
 
-  /* Strongest levels are filled with the icon colour, the rest use the lighter colour */
-  .policy-contribution--encourages {
-    @apply bg-policy-encourages-icon text-white;
-  }
-
-  .policy-contribution--mentions {
-    @apply bg-policy-mentions text-policy-mentions-icon;
-  }
-
-  .policy-contribution--silent {
-    @apply bg-policy-silent text-policy-silent-icon;
-  }
-
-  .policy-contribution--limits {
-    @apply bg-policy-limits text-policy-limits-icon;
-  }
-
-  .policy-contribution--restricts {
-    @apply bg-policy-restricts-icon text-white;
-  }
-
   .tippy-box[data-theme~='m4n-tooltip'] {
+    @apply font-sans;
     background-color: var(--color-m4n-neutral) !important;
     color: white !important;
     padding: 12px;

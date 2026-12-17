@@ -35,7 +35,7 @@ from wagtailgeowidget.helpers import geosgeometry_str_to_struct
 from wagtailgeowidget.panels import GeoAddressPanel, LeafletPanel
 
 from ..news.models import ArticlePage, NewsListingPage
-from ..utils.models import POLICY_CONTRIBUTION_LEVELS, ArticleTopic, AuthorSnippet, BreadcrumbFields, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet
+from ..utils.models import ArticleTopic, AuthorSnippet, BreadcrumbFields, CaseContactSnippet, CaseScopeSnippet, LanguageSnippet, PolicySnippet, PolicyTypeSnippet, get_policy_contribution_levels
 
 from m4n_knowledge_platform.utils.templatetags.util_tags import table_of_contents_array, format_heading_id
 
@@ -1216,15 +1216,23 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
     template = "pages/knowledge_policy_analysis_page.html"
 
     introduction = RichTextField(blank=True, help_text="Shown in the banner, above the policies.")
+    explanation_title = models.CharField(max_length=255, default="How to read this analysis")
     filters_note = RichTextField(
         blank=True,
-        features=["bold", "italic", "link", "ul", "ol"],
-        help_text="Short text shown in the legend, in the bottom right corner of the page.",
+        features=["bold", "italic", "link", "ul", "ol", "term"],
     )
 
     content_panels = Page.content_panels + [
         FieldPanel("introduction"),
-        FieldPanel("filters_note"),
+        MultiFieldPanel(
+            [
+                FieldPanel("explanation_title", heading="Title"),
+                FieldPanel("filters_note", heading="Description"),
+            ],
+            heading="Explanation",
+            help_text="Collapsible section below the filters. The description is followed by the legend of the "
+            "contribution levels, edited in Snippets > Policy contribution levels.",
+        ),
     ]
 
     # Topic filter value for cross-cutting policies
@@ -1320,7 +1328,7 @@ class KnowledgeHubPolicyAnalysisPage(BasePage):
         context["filters"] = filters
         context["has_filters"] = any(filters.values())
         context["cross_cutting"] = self.CROSS_CUTTING
-        context["contribution_levels"] = POLICY_CONTRIBUTION_LEVELS
+        context["contribution_levels"] = get_policy_contribution_levels()
 
         paginator, page, _object_list, is_paginated = FilterableListingMixin.paginate_queryset(
             self, queryset, request

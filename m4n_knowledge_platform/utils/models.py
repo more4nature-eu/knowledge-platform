@@ -4,6 +4,7 @@ from django.core.exceptions import FieldDoesNotExist, ValidationError
 from django.core.files.images import ImageFile
 from django import forms
 from django.contrib.staticfiles.finders import find
+from django.core.validators import RegexValidator
 from django.db import IntegrityError, models, router, transaction
 from django.db.models import QuerySet
 from django.utils.decorators import method_decorator
@@ -239,6 +240,69 @@ POLICY_CONTRIBUTION_LEVELS = {
 
 POLICY_CONTRIBUTION_CHOICES = [(key, level["label"]) for key, level in POLICY_CONTRIBUTION_LEVELS.items()]
 
+POLICY_CONTRIBUTION_COLORS = {
+    "encourages": "#1b5e20",
+    "mentions": "#d7efb4",
+    "silent": "#fbe58a",
+    "limits": "#fbc48f",
+    "restricts": "#8e1414",
+}
+
+
+def contribution_icon_color(background):
+    """White on dark backgrounds, a darker shade of the background on light ones."""
+    red, green, blue = (int(background[i:i + 2], 16) for i in (1, 3, 5))
+    if 0.299 * red + 0.587 * green + 0.114 * blue < 140:
+        return "#ffffff"
+    return "#{:02x}{:02x}{:02x}".format(*(round(channel * 0.4) for channel in (red, green, blue)))
+
+
+@register_snippet
+class PolicyContributionLevelSnippet(models.Model):
+    level = models.CharField(
+        max_length=20,
+        choices=POLICY_CONTRIBUTION_CHOICES,
+        unique=True,
+        help_text="Assessments with this contribution are shown with the colour, title and description below.",
+    )
+    title = models.CharField(max_length=255)
+    description = models.TextField()
+    color = models.CharField(
+        max_length=7,
+        validators=[RegexValidator(r"^#[0-9a-fA-F]{6}$", "Enter the colour as #rrggbb, eg #1b5e20.")],
+        help_text="Background of the badge, as #rrggbb. The symbol is white on dark colours and a darker shade on light ones.",
+    )
+
+    panels = [
+        FieldPanel("level"),
+        FieldPanel("title"),
+        FieldPanel("description"),
+        FieldPanel("color"),
+    ]
+
+    class Meta:
+        verbose_name = "policy contribution level"
+        verbose_name_plural = "policy contribution levels"
+
+    def __str__(self):
+        return self.title
+
+
+def get_policy_contribution_levels():
+    """Title, description and colours of each contribution level, from its snippet or the defaults."""
+    snippets = {snippet.level: snippet for snippet in PolicyContributionLevelSnippet.objects.all()}
+    levels = {}
+    for key, default in POLICY_CONTRIBUTION_LEVELS.items():
+        snippet = snippets.get(key)
+        color = snippet.color if snippet else POLICY_CONTRIBUTION_COLORS[key]
+        levels[key] = {
+            "label": snippet.title if snippet else default["label"],
+            "description": snippet.description if snippet else default["description"],
+            "color": color,
+            "icon_color": contribution_icon_color(color),
+        }
+    return levels
+
 
 @register_snippet
 class PolicySnippet(ClusterableModel):
@@ -368,10 +432,6 @@ class PolicyAssessment(Orderable):
 
     def __str__(self):
         return self.title
-
-    @property
-    def contribution_level(self):
-        return POLICY_CONTRIBUTION_LEVELS[self.contribution]
 
 @register_snippet
 class LanguageSnippet(TranslatableMixin, models.Model):

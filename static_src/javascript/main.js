@@ -10,7 +10,7 @@ import AccordionToggle from './components/accordion-toggle';
 import TableCellModal from './components/table-cell-modal';
 import CaseListingMap from './components/case-listing-map';
 import StickyFilters from './components/sticky-filters';
-import PageLegend from './components/page-legend';
+import AnimatedDetails from './components/animated-details';
 
 import 'tom-select/dist/css/tom-select.css';
 
@@ -162,7 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initComponent(TableCellModal);
   initComponent(CaseListingMap);
   initComponent(StickyFilters);
-  initComponent(PageLegend);
+  initComponent(AnimatedDetails);
   highlightTextFromFragment();
   initTagSelects();
   initTooltips();

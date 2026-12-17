@@ -222,6 +222,11 @@ def clean_querydict(querydict, remove_blanks=False, remove_utm=True):
             del querydict[key]
 
 @register.filter
+def get_item(mapping, key):
+    return mapping.get(key) if mapping else None
+
+
+@register.filter
 def inline_richtext(value):
     # Render the richtext as normal, then collapse all paragraphs into one, separated by spaces.
     if not value:
