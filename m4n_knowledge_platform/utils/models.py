@@ -615,10 +615,41 @@ class SocialMediaSettings(BaseGenericSetting):
         blank=True,
         help_text="Your TikTok username, e.g. katyperry",
     )
-    default_sharing_text = models.URLField(
+    default_sharing_text = models.CharField(
+        max_length=255,
         blank=True,
         help_text="Default sharing text to use if social text has not been set on a page.",
     )
+    default_sharing_image = models.ForeignKey(
+        "images.CustomImage",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        help_text="Image shown when sharing a page that has no image of its own. It is cropped to 1200x630.",
+    )
+
+    panels = [
+        MultiFieldPanel(
+            [
+                FieldPanel("twitter_handle"),
+                FieldPanel("bluesky_handle"),
+                FieldPanel("youtube_handle"),
+                FieldPanel("linkedin_handle"),
+                FieldPanel("facebook_app_id"),
+                FieldPanel("instagram_handle"),
+                FieldPanel("tiktok_handle"),
+            ],
+            "Accounts",
+        ),
+        MultiFieldPanel(
+            [
+                FieldPanel("default_sharing_text"),
+                FieldPanel("default_sharing_image"),
+            ],
+            "Link previews",
+        ),
+    ]
 
 @register_setting
 class NewsletterSettings(BaseGenericSetting):

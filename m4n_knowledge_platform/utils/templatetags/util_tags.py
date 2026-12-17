@@ -6,6 +6,7 @@ from django import template
 from django.template.defaultfilters import slugify
 from django.utils.html import escape, format_html, strip_tags
 from django.utils.safestring import mark_safe
+from django.utils.text import Truncator
 from django.db.models import Model
 from django.http.request import QueryDict
 from wagtail.rich_text import expand_db_html
@@ -284,3 +285,53 @@ def term_tooltips(context, text):
         )
 
     return mark_safe(re.sub(pattern, add_tooltip, text))
+
+
+def get_page_social_image(page):
+    for name in ("social_image", "listing_image", "hero_image"):
+        if image := getattr(page, name, None):
+            return image
+    # Captioned image StreamField of articles and cases
+    stream = getattr(page, "image", None)
+    if stream and hasattr(stream, "__iter__") and len(stream):
+        return stream[0].value.get("image")
+    return None
+
+
+@register.inclusion_tag("components/social-meta.html", takes_context=True)
+def social_meta(context):
+    """Open Graph and Twitter card tags of the page, for link previews."""
+    from wagtail.models import Site
+
+    from m4n_knowledge_platform.utils.models import SocialMediaSettings
+
+    request = context.get("request")
+    page = context.get("page")
+    if request is None or not hasattr(page, "title"):
+        return {}
+
+    site = Site.find_for_request(request)
+    settings = SocialMediaSettings.load(request_or_site=request)
+    description = (
+        getattr(page, "search_description", "")
+        or getattr(page, "social_text", "")
+        or getattr(page, "listing_summary", "")
+        or Truncator(getattr(page, "plain_introduction", "") or "").words(40)
+        or settings.default_sharing_text
+    )
+    image = get_page_social_image(page) or settings.default_sharing_image
+    rendition = image.get_rendition("fill-1200x630|format-jpeg") if image else None
+
+    from m4n_knowledge_platform.news.models import ArticlePage
+
+    return {
+        "title": getattr(page, "seo_title", "") or page.title,
+        "description": " ".join(description.split()),
+        "url": request.build_absolute_uri(request.path),
+        "type": "article" if isinstance(page, ArticlePage) else "website",
+        "site_name": site.site_name if site else "",
+        "image_url": request.build_absolute_uri(rendition.url) if rendition else "",
+        "image_width": rendition.width if rendition else None,
+        "image_height": rendition.height if rendition else None,
+        "image_alt": rendition.alt if rendition else "",
+    }
