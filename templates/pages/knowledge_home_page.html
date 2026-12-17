@@ -240,7 +240,10 @@
             width="{{ mission_image_1x_webp.width }}"
             height="{{ mission_image_1x_webp.height }}"
             alt="{{ mission_image_1x_webp.alt }}"
-            class="w-full h-auto mt-12 lg:mt-16"
+            class="w-full h-auto max-h-[363px] md:max-h-[615px] object-cover mt-12 lg:mt-16"
+            {% if mission_image_1x_webp.focal_point %}
+            style="{{ mission_image_1x_webp.object_position_style }}"
+            {% endif %}
             loading="lazy"
         />
     </picture>
