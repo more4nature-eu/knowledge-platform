@@ -1,5 +1,6 @@
 from bs4 import BeautifulSoup
 
+from django.conf import settings
 from django.contrib import messages
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
@@ -93,3 +94,18 @@ def page_export_markdown(request, page_id):
         markdown_response["Content-Disposition"] = f'attachment; filename="{page.slug}.md"'
 
     return markdown_response
+
+
+def robots_txt(request):
+    if not settings.ROBOTS_ALLOW_INDEXING:
+        lines = ["User-agent: *", "Disallow: /"]
+    else:
+        lines = [
+            "User-agent: *",
+            "Disallow: /admin/",
+            "Disallow: /django-admin/",
+            "Disallow: /drafts/",
+            "",
+            f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}",
+        ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")

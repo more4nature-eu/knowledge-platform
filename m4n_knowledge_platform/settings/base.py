@@ -25,6 +25,9 @@ ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "*").split(",")
 if "CSRF_TRUSTED_ORIGINS" in os.environ:
     CSRF_TRUSTED_ORIGINS = os.environ["CSRF_TRUSTED_ORIGINS"].split(",")
 
+# Only the production environment on Upsun is open to search engines (see robots.txt)
+ROBOTS_ALLOW_INDEXING = os.environ.get("PLATFORM_ENVIRONMENT_TYPE", "production") == "production"
+
 # Requests to REDIRECT_HOSTS (eg. an old domain) are redirected to CANONICAL_HOST, both unset by default
 CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "")
 REDIRECT_HOSTS = [host.strip().lower() for host in os.environ.get("REDIRECT_HOSTS", "").split(",") if host.strip()]
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
     "wagtail.contrib.settings",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
+    "wagtail.contrib.sitemaps",
     "wagtail.sites",
     "wagtail.users",
     "wagtail.snippets",
@@ -70,6 +74,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.sitemaps",
     "wagtail_footnotes",
     "wagtailterms",
     "wagtailgeowidget",

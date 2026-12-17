@@ -751,6 +751,11 @@ class BasePage(SocialFields, ListingFields, BreadcrumbFields, Page):
         ]
     )
 
+    def get_sitemap_urls(self, request=None):
+        if not self.appear_in_search_results:
+            return []
+        return super().get_sitemap_urls(request)
+
     @cached_property
     def related_pages(self) -> QuerySet:
         """
