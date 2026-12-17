@@ -1,12 +1,10 @@
 {% comment %}
-Title banner that sticks to the top of the page once the content above scrolls away, for pages
-without filters
+Title banner fixed to the top of the page once the title scrolls away, for pages without filters
 
 Params
+    title_id     - optional, id of the title that hides the banner while visible, defaults to the page slug
     sticky_title - optional, defaults to the page title
 {% endcomment %}
-<div class="sticky-filters sticky-banner" data-sticky-filters data-export-exclude>
-    <div class="sticky-filters-box">
-        {% include "components/sticky-filters-header.html" with no_filters=True %}
-    </div>
+<div class="sticky-banner" data-sticky-filters data-sticky-after="{% firstof title_id page.slug %}" data-export-exclude>
+    {% include "components/sticky-filters-header.html" with no_filters=True inner_class="site-container site-padding" %}
 </div>

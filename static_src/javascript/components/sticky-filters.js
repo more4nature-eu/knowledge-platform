@@ -1,4 +1,5 @@
-// Marks the listing filters as stuck, and folds them on small screens without moving the page
+// Marks the listing filters as stuck, and folds them on small screens without moving the page.
+// With data-sticky-after, marks the title banner as stuck once that title scrolls under the header
 class StickyFilters {
   static selector() {
     return '[data-sticky-filters]';
@@ -9,6 +10,7 @@ class StickyFilters {
     this.header = node.querySelector('.sticky-filters-header');
     this.toggle = node.querySelector('[data-sticky-filters-toggle]');
     this.stuck = false;
+    this.after = node.dataset.stickyAfter ? document.getElementById(node.dataset.stickyAfter) : null;
 
     this.sentinel = document.createElement('div');
     this.sentinel.setAttribute('aria-hidden', 'true');
@@ -33,8 +35,14 @@ class StickyFilters {
   }
 
   update() {
-    const top = parseFloat(getComputedStyle(this.node).top) || 0;
-    const stuck = this.sentinel.getBoundingClientRect().top < top;
+    let stuck;
+    if (this.after) {
+      const headerOffset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-offset')) || 0;
+      stuck = this.after.getBoundingClientRect().bottom < headerOffset;
+    } else {
+      const top = parseFloat(getComputedStyle(this.node).top) || 0;
+      stuck = this.sentinel.getBoundingClientRect().top < top;
+    }
     if (stuck === this.stuck) return;
 
     this.stuck = stuck;

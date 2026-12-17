@@ -5,10 +5,11 @@ Title banner shown above the filters once they stick
 Params
     sticky_title - optional, defaults to the page title
     no_filters   - optional bool, leaves out the button to show the filters
+    inner_class  - optional, classes of the content
 {% endcomment %}
 <div class="sticky-filters-header" aria-hidden="true">
-    <div class="flex items-center justify-between gap-3 h-full">
-        <p class="font-serif4 font-bold text-lg md:text-xl leading-tight truncate">{% firstof sticky_title page.title %}</p>
+    <div class="flex items-center justify-between gap-3 h-full {{ inner_class }}">
+        <p class="font-serif4 font-bold text-lg md:text-xl leading-tight line-clamp-2">{% firstof sticky_title page.title %}</p>
         {% if not no_filters %}
         <button type="button" class="md:hidden flex-none pill py-1 text-xs uppercase font-bold bg-white text-m4n-neutral" aria-expanded="false" aria-controls="sticky-filters-body" tabindex="-1" data-sticky-filters-toggle>
             {% translate "Filters" %}

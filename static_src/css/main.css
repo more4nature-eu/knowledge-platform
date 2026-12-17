@@ -451,8 +451,12 @@
   }
 
   /* Sticky listing filters, see sticky-filters.js */
-  .sticky-filters {
+  .sticky-filters,
+  .sticky-banner {
     --sticky-filters-banner-height: 3.5rem;
+  }
+
+  .sticky-filters {
     @apply sticky z-30;
     top: var(--header-offset, 0px);
     transition: top 0.3s;
@@ -479,10 +483,19 @@
     clip-path: inset(calc(-1 * var(--sticky-filters-banner-height)) -100vmax -1px);
   }
 
-  .sticky-banner .sticky-filters-box,
-  .sticky-banner.is-stuck .sticky-filters-box {
-    @apply p-0 bg-transparent;
-    box-shadow: none;
+  .sticky-banner .sticky-filters-header {
+    @apply fixed bottom-auto z-30 py-3;
+    top: var(--header-offset, 0px);
+    height: auto;
+    min-height: var(--sticky-filters-banner-height);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+    clip-path: none;
+    transition: opacity 0.3s, visibility 0.3s, top 0.3s;
+  }
+
+  .sticky-banner.is-stuck .sticky-filters-header {
+    opacity: 1;
+    visibility: visible;
   }
 
   .sticky-filters-header {

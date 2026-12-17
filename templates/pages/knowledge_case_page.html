@@ -23,6 +23,7 @@
         <h1 id="{{ page.slug }}" class="font-serif4 font-bold text-[clamp(2rem,5vw,4.5rem)] leading-[1.2] break-words mb-4">
             {{ page.title }}
         </h1>
+        {% include "components/sticky-banner.html" %}
 
         <div class="flex flex-row gap-5">
             {% if page.topic %}
