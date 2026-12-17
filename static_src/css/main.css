@@ -491,6 +491,12 @@
     clip-path: inset(calc(-1 * var(--sticky-filters-banner-height)) -100vmax -1px);
   }
 
+  .sticky-banner .sticky-filters-box,
+  .sticky-banner.is-stuck .sticky-filters-box {
+    @apply p-0 bg-transparent;
+    box-shadow: none;
+  }
+
   .sticky-filters-header {
     @apply absolute bottom-full inset-x-0 bg-m4n-neutral text-white;
     height: var(--sticky-filters-banner-height);
