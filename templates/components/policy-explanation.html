@@ -1,0 +1,37 @@
+{% load wagtailcore_tags i18n %}
+
+<details class="group/explanation -mt-10 mb-12 bg-m4n-blue-100 rounded-lg font-sans" open data-animated-details data-state="open">
+    <summary class="flex items-center gap-3 p-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" class="flex-none inline-flex items-center justify-center size-7 rounded-full bg-m4n-neutral text-white text-sm font-bold">?</span>
+        <span class="flex-1 font-bold text-base">{{ page.explanation_title }}</span>
+        {% include "icons/arrow-solid-right.html" with class="flex-none size-3 duration-300 group-data-[state=open]/explanation:rotate-90" %}
+    </summary>
+    <div data-animated-details-content>
+    <div class="px-4 pb-5 md:pl-14 text-sm grid grid-cols-1 {% if page.filters_note %}lg:grid-cols-2{% endif %} gap-x-10 gap-y-6">
+        {% if page.filters_note %}
+        <div class="text-grey-700 [&_.glossary-term]:px-1 [&_.glossary-term]:bg-m4n-blue-200 [&_.glossary-term]:hover:bg-m4n-blue-300 [&_.glossary-term]:hover:text-white [&_.glossary-term]:text-m4n-neutral [&_.glossary-term]:font-semibold [&_.glossary-term]:rounded-md [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul,&_ol]:pl-5 [&_ul,&_ol]:mb-2 [&_ul:last-child,&_ol:last-child]:mb-0 [&_li]:mb-1">
+            {{ page.filters_note|richtext }}
+        </div>
+        {% endif %}
+        <div class="bg-white rounded-lg p-4 self-start">
+            <h2 class="font-bold {% if page.legend_intro %}mb-1{% else %}mb-3{% endif %}">{% translate "Legend" %}</h2>
+            {% if page.legend_intro %}
+            <p class="text-grey-700 mb-3">{{ page.legend_intro }}</p>
+            {% endif %}
+            <ul class="flex flex-col gap-3">
+                {% for key, level in contribution_levels.items %}
+                <li class="flex flex-row items-start gap-3">
+                    <span class="policy-contribution cursor-auto" style="background-color: {{ level.color }}; color: {{ level.icon_color }};">
+                        {% include "icons/policy-contribution.html" with level=key class="size-3.5" %}
+                    </span>
+                    <span>
+                        <span class="block font-bold">{{ level.label }}</span>
+                        <span class="block text-grey-700 leading-5">{{ level.description }}</span>
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    </div>
+</details>
