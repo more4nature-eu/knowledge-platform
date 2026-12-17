@@ -462,6 +462,73 @@
     transform: scale(101%);
   }
 
+  /* Sticky listing filters, see sticky-filters.js */
+  .sticky-filters {
+    --sticky-filters-banner-height: 3.5rem;
+    @apply sticky z-30;
+    top: var(--header-offset, 0px);
+    transition: top 0.3s;
+  }
+
+  .sticky-filters.is-stuck {
+    top: calc(var(--header-offset, 0px) + var(--sticky-filters-banner-height));
+  }
+
+  /* Not utilities, which would override the stuck states */
+  .sticky-filters-box {
+    @apply bg-gray-100 rounded-lg shadow-md p-4;
+  }
+
+  .sticky-filters-body {
+    @apply flex flex-col gap-3;
+  }
+
+  .sticky-filters.is-stuck .sticky-filters-box {
+    @apply rounded-none;
+    box-shadow:
+      0 0 0 100vmax var(--color-gray-100),
+      0 1px 0 100vmax var(--color-grey-200);
+    clip-path: inset(calc(-1 * var(--sticky-filters-banner-height)) -100vmax -1px);
+  }
+
+  .sticky-filters-header {
+    @apply absolute bottom-full inset-x-0 bg-m4n-neutral text-white;
+    height: var(--sticky-filters-banner-height);
+    box-shadow: 0 0 0 100vmax var(--color-m4n-neutral);
+    clip-path: inset(0 -100vmax);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .sticky-filters.is-stuck .sticky-filters-header {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @media (width < 48rem) {
+    .sticky-filters.is-stuck:not(.is-open) .sticky-filters-body {
+      display: none;
+    }
+
+    .sticky-filters.is-stuck:not(.is-open) .sticky-filters-box {
+      @apply p-0;
+      box-shadow: none;
+    }
+
+    .sticky-filters.is-stuck.is-open .sticky-filters-body {
+      max-height: 60dvh;
+      overflow-y: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticky-filters,
+    .sticky-filters-header {
+      transition: none;
+    }
+  }
+
   .case-map-marker {
     background: transparent !important;
     border: none !important;

@@ -9,6 +9,7 @@ import PageExportMenu from "./components/page-export-menu";
 import AccordionToggle from './components/accordion-toggle';
 import TableCellModal from './components/table-cell-modal';
 import CaseListingMap from './components/case-listing-map';
+import StickyFilters from './components/sticky-filters';
 
 import 'tom-select/dist/css/tom-select.css';
 
@@ -159,24 +160,33 @@ document.addEventListener('DOMContentLoaded', () => {
   initComponent(AccordionToggle);
   initComponent(TableCellModal);
   initComponent(CaseListingMap);
+  initComponent(StickyFilters);
   highlightTextFromFragment();
   initTagSelects();
   initTooltips();
 });
+
+function setHeaderOffset(visible) {
+  const header = document.querySelector('header');
+  header.style.transform = visible ? 'translateY(0)' : 'translateY(-100%)';
+  document.documentElement.style.setProperty('--header-offset', visible ? `${header.offsetHeight}px` : '0px');
+}
+
+document.addEventListener('DOMContentLoaded', () => setHeaderOffset(true));
 
 window.addEventListener('scroll', function() {
   const currentScrollPosition = window.pageYOffset;
 
   if (currentScrollPosition > lastScrollPosition) {
     // Scrolling down
-    document.querySelector('header').style.transform = 'translateY(-100%)'; // Hide the header
+    setHeaderOffset(false); // Hide the header
   } else if (currentScrollPosition < (lastScrollPosition - 5) ) {
     // Scrolling up
-    document.querySelector('header').style.transform = 'translateY(0)'; // Show the header
+    setHeaderOffset(true); // Show the header
   }
 
   if (currentScrollPosition < 50) {
-    document.querySelector('header').style.transform = 'translateY(0)'; // Show the header
+    setHeaderOffset(true); // Show the header
   }
 
   lastScrollPosition = currentScrollPosition <= 0 ? 0 : currentScrollPosition; ; // Update last scroll position

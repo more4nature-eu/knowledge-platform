@@ -1,6 +1,9 @@
 {% load wagtailcore_tags i18n util_tags %}
 
-<div class="flex flex-col gap-3 bg-gray-100 rounded-lg shadow-md p-4 text-sm font-sans mb-15">
+<div class="sticky-filters mb-15" data-sticky-filters>
+<div class="sticky-filters-box text-sm font-sans">
+    {% include "components/sticky-filters-header.html" %}
+    <div class="sticky-filters-body" id="sticky-filters-body">
     <div class="flex flex-row flex-wrap space-between items-center gap-x-2 gap-y-2 transition-all">
         {% if page.need_category_filter_visible and need_categories %}
         <div class="flex-none filter-item">
@@ -207,6 +210,6 @@
     >
         {% translate "Remove all filters" %}
     </a>
+    </div>
 </div>
-
-
+</div>
