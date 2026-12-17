@@ -1,7 +1,7 @@
 {% load static wagtailcore_tags wagtailsettings_tags i18n %}
 {% wagtail_site as current_site %}
 
-<header class="w-full pt-4 md:pt-8 bg-m4n-neutral text-white shadow-xs sticky overflow-x-clip border-b border-grey-200/20 print:static print:py-8">
+<header class="w-full pt-4 md:pt-8 bg-m4n-neutral text-white shadow-xs sticky border-b border-grey-200/20 print:static print:py-8">
   <div class="site-container site-padding">
     <div class="flex justify-between items-center">
         <a
@@ -76,6 +76,8 @@
     </div>
 
 
+    {# Clips the closed menu, which waits off screen, so it doesn't widen the page #}
+    <div class="absolute top-0 left-0 z-40 w-full h-screen overflow-hidden pointer-events-none print:hidden">
     <section
         class="
         invisible
@@ -83,16 +85,12 @@
         duration-640
         ease-out-expo
         translate-x-full
-        h-screen
+        h-full
         w-full
-        absolute
-        top-0
-        left-0
-        z-40
+        pointer-events-auto
         bg-m4n-neutral
         text-white
         overflow-y-auto
-        print:hidden
         "
         data-menu-content
     >
@@ -112,6 +110,7 @@
             </ul>
         </nav>
     </section>
+    </div>
 
 
     <div
