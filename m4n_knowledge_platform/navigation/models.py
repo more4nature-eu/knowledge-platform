@@ -6,15 +6,18 @@ from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.fields import StreamField
 from wagtail.snippets.blocks import SnippetChooserBlock
 
-from m4n_knowledge_platform.utils.blocks import LinkStreamBlock, InternalLinkBlock
+from m4n_knowledge_platform.utils.blocks import ExternalLinkBlock, InternalLinkBlock, LinkStreamBlock
 from m4n_knowledge_platform.knowledgeplatform.models import KnowledgeHubSearchPage
 
 @register_setting(icon="list-ul")
 class NavigationSettings(BaseSiteSetting, ClusterableModel):
     primary_navigation = StreamField(
-        [("link", InternalLinkBlock())],
+        [
+            ("link", InternalLinkBlock(label="Internal link")),
+            ("external_link", ExternalLinkBlock(label="External link")),
+        ],
         blank=True,
-        help_text="Main site navigation",
+        help_text="Main site navigation. External links open in a new tab and are marked with an arrow.",
 
     )
     footer_navigation = StreamField(

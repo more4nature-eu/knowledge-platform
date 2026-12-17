@@ -100,39 +100,11 @@
             <ul class="flex flex-col pt-5">
                 {% for link in settings.navigation.NavigationSettings.primary_navigation %}
                     <li class="menu-item" style="--menu-item-index: {{ forloop.counter0 }};">
-                        {% if link.value.page %}
+                        {% if link.block_type == "external_link" %}
+                            {% include "navigation/primary-menu-link.html" with url=link.value.get_url title=link.value.get_title external=True %}
+                        {% elif link.value.page %}
                             {% with page=link.value.page.localized %}
-                            <a
-                                class="
-                                group/menu
-                                flex
-                                items-center
-                                justify-between
-                                gap-6
-                                my-1
-                                py-4
-                                px-4
-                                -mx-4
-                                rounded-md
-                                text-3xl
-                                md:text-4xl
-                                font-bold
-                                font-sans
-                                text-white
-                                duration-500
-                                ease-in-out
-                                hover:bg-white
-                                hover:text-m4n-neutral
-                                focus-visible:bg-white
-                                focus-visible:text-m4n-neutral
-                                "
-                                href="{% pageurl link.value.page.localized %}"
-                            >
-                                <span class="duration-500 ease-in-out group-hover/menu:translate-x-2">{{ link.value.title|default:page.title }}</span>
-                                <span aria-hidden="true" class="shrink-0 inline-flex items-center justify-center size-11 rounded-full border border-current text-base opacity-0 -translate-x-3 duration-500 ease-in-out group-hover/menu:opacity-100 group-hover/menu:translate-x-0 group-focus-visible/menu:opacity-100 group-focus-visible/menu:translate-x-0">
-                                    {% include "icons/arrow-solid-right.html" %}
-                                </span>
-                            </a>
+                            {% include "navigation/primary-menu-link.html" with url=page.url title=link.value.title|default:page.title %}
                             {% endwith %}
                         {% endif %}
                     </li>
