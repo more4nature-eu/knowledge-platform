@@ -25,6 +25,10 @@ ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "*").split(",")
 if "CSRF_TRUSTED_ORIGINS" in os.environ:
     CSRF_TRUSTED_ORIGINS = os.environ["CSRF_TRUSTED_ORIGINS"].split(",")
 
+# Requests to REDIRECT_HOSTS (eg. an old domain) are redirected to CANONICAL_HOST, both unset by default
+CANONICAL_HOST = os.environ.get("CANONICAL_HOST", "")
+REDIRECT_HOSTS = [host.strip().lower() for host in os.environ.get("REDIRECT_HOSTS", "").split(",") if host.strip()]
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
@@ -77,6 +81,7 @@ GEO_WIDGET_DEFAULT_LOCATION = {"lat": 50.1109, "lng": 8.6821}
 GEO_WIDGET_ZOOM = 4
 
 MIDDLEWARE = [
+    "m4n_knowledge_platform.utils.middleware.CanonicalHostRedirectMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -298,7 +303,7 @@ WAGTAILSEARCH_BACKENDS = {
 
 # Base URL to use when referring to full URLs within the Wagtail admin backend -
 # e.g. in notification emails. Don't include '/admin' or a trailing slash
-WAGTAILADMIN_BASE_URL = "http://example.com"
+WAGTAILADMIN_BASE_URL = os.environ.get("WAGTAILADMIN_BASE_URL", "http://example.com")
 WAGTAILADMIN_NOTIFICATION_INCLUDE_SUPERUSERS = False
 
 # Custom image model
